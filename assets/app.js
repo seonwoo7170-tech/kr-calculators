@@ -20,6 +20,7 @@
   var monthlyBox = $("monthlyBox");
   var mHours = $("mHours");
   var mPay = $("mPay");
+  var mNote = $("mNote");
   var resultNote = $("resultNote");
 
   var WEEKS_PER_MONTH = 365 / 7 / 12; // ≈ 4.345238
@@ -115,6 +116,9 @@
     if (monthlyEl.checked) {
       mHours.textContent = hoursText(r.monthlyHours) + "시간";
       mPay.textContent = won(r.monthlyPay) + "원";
+      mNote.textContent = r.holidayHours === 0
+        ? "주휴수당이 0원이라 월 환산에 주휴분이 포함되지 않았습니다. 연장근로수당은 별도입니다."
+        : "매주 개근을 가정한 참고치이며, 연장근로수당은 별도입니다.";
       monthlyBox.classList.add("show");
     } else {
       monthlyBox.classList.remove("show");
