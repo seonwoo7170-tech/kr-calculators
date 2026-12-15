@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seonwoo7170-tech.github.io/kr-calculators/sitemap.xml
