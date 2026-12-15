@@ -103,7 +103,7 @@
         '주휴시간 <span class="num">' + hoursText(r.holidayHours) + "시간</span> × 시급 " +
         won(wage) + "원";
     } else if (r.underFifteen) {
-      headline.textContent = "주 15시간 미만이라 주휴수당이 발생하지 않습니다";
+      headline.textContent = "4주 평균 1주 소정근로시간이 15시간 미만이라 주휴수당이 발생하지 않습니다";
     } else {
       headline.textContent = "개근하지 않은 주라 주휴수당이 발생하지 않습니다";
     }
