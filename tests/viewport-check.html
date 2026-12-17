@@ -62,20 +62,20 @@ WIDTHS.forEach(function (w) {
   var iframe = document.createElement("iframe");
   iframe.width = w;
   iframe.height = 700;
-  iframe.src = TARGET + "?w=" + w + "&t=" + Date.now();
+  var finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    try { measure(iframe, w); } catch (e) { results.push({ width: w, error: String(e) }); }
+    if (++done === WIDTHS.length) report();
+  }
   iframe.addEventListener("load", function () {
     try {
-      reloadCss(iframe.contentDocument, function () {
-        setTimeout(function () {
-          try { measure(iframe, w); } catch (e) { results.push({ width: w, error: String(e) }); }
-          if (++done === WIDTHS.length) report();
-        }, 250);
-      });
-    } catch (e) {
-      results.push({ width: w, error: String(e) });
-      if (++done === WIDTHS.length) report();
-    }
+      reloadCss(iframe.contentDocument, function () { setTimeout(finish, 250); });
+      setTimeout(finish, 4000); /* CSS 로드 이벤트가 없어도 측정 */
+    } catch (e) { finish(); }
   });
+  iframe.src = TARGET + "?w=" + w + "&t=" + Date.now();
   box.appendChild(h);
   box.appendChild(iframe);
   document.getElementById("frames").appendChild(box);
