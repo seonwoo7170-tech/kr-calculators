@@ -461,6 +461,7 @@ details .answer p:last-child { margin-bottom: 0; }
 input[type="date"] {
   -webkit-appearance: auto;
   appearance: auto;
+  min-width: 0;
   width: 100%;
   height: 52px;
   padding: 0 10px 0 14px;
@@ -495,8 +496,9 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: p
 .fieldset-title .opt { color: var(--muted); font-weight: 600; font-size: 12px; }
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-2 > .field { min-width: 0; }
 .grid-2 .field + .field { margin-top: 0; }
-@media (max-width: 380px) {
+@media (max-width: 520px) {
   .grid-2 { grid-template-columns: 1fr; }
   .grid-2 .field + .field { margin-top: 20px; }
 }
