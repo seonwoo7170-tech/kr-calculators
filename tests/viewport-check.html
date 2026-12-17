@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>viewport check</title>
+<style>
+  body { font: 14px/1.5 monospace; margin: 0; padding: 12px; background: #111; color: #ddd; }
+  iframe { border: 1px solid #444; background: #fff; }
+  h2 { font-size: 13px; color: #8ff; margin: 14px 0 4px; }
+  .ok { color: #6f6; } .bad { color: #f66; }
+</style>
+</head>
+<body>
+<pre id="out">measuring…</pre>
+<div id="frames"></div>
+<script>
+/* 각 뷰포트 폭에서 페이지의 가로 넘침(scrollWidth > clientWidth)과 넘치는 요소를 확인한다.
+   결과는 <pre id="out">와 document.title에 기록한다. */
+var TARGET = "../severance-pay/";
+var WIDTHS = [320, 360, 375, 390, 414, 768];
+var results = [];
+var done = 0;
+
+function measure(iframe, width) {
+  var doc = iframe.contentDocument;
+  var de = doc.documentElement;
+  var overflow = de.scrollWidth - de.clientWidth;
+  var offenders = [];
+  if (overflow > 0) {
+    var all = doc.body.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i].getBoundingClientRect();
+      if (r.width > 0 && (r.right > de.clientWidth + 0.5 || r.left < -0.5)) {
+        offenders.push((all[i].tagName.toLowerCase()) + (all[i].id ? "#" + all[i].id : "") +
+          (all[i].className ? "." + String(all[i].className).split(" ")[0] : "") +
+          " [" + Math.round(r.left) + "→" + Math.round(r.right) + "]");
+        if (offenders.length >= 6) break;
+      }
+    }
+  }
+  results.push({ width: width, client: de.clientWidth, scroll: de.scrollWidth, overflow: overflow, offenders: offenders });
+}
+
+WIDTHS.forEach(function (w) {
+  var box = document.createElement("div");
+  var h = document.createElement("h2");
+  h.textContent = w + "px";
+  var iframe = document.createElement("iframe");
+  iframe.width = w;
+  iframe.height = 700;
+  iframe.src = TARGET + "?w=" + w;
+  iframe.addEventListener("load", function () {
+    // 폰트·레이아웃 반영 뒤 측정
+    setTimeout(function () {
+      try { measure(iframe, w); } catch (e) { results.push({ width: w, error: String(e) }); }
+      if (++done === WIDTHS.length) report();
+    }, 350);
+  });
+  box.appendChild(h);
+  box.appendChild(iframe);
+  document.getElementById("frames").appendChild(box);
+});
+
+function report() {
+  var lines = [];
+  var bad = 0;
+  results.sort(function (a, b) { return a.width - b.width; });
+  results.forEach(function (r) {
+    if (r.error) { lines.push(r.width + "px ERROR " + r.error); bad++; return; }
+    var ok = r.overflow <= 0;
+    if (!ok) bad++;
+    lines.push(r.width + "px client=" + r.client + " scroll=" + r.scroll +
+      " overflow=" + r.overflow + (ok ? " OK" : " OVERFLOW " + r.offenders.join(", ")));
+  });
+  lines.push(bad === 0 ? "RESULT ALL_OK" : "RESULT OVERFLOW_" + bad);
+  document.getElementById("out").textContent = lines.join("\n");
+  document.getElementById("out").className = bad === 0 ? "ok" : "bad";
+  document.title = (bad === 0 ? "ALL_OK" : "OVERFLOW_" + bad) + " | " +
+    results.map(function (r) { return r.width + ":" + (r.overflow || 0); }).join(" ");
+}
+</script>
+</body>
+</html>

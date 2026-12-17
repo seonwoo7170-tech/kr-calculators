@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /tests/
 
 Sitemap: https://seonwoo7170-tech.github.io/kr-calculators/sitemap.xml
