@@ -17,7 +17,8 @@
 <div id="frames"></div>
 <script>
 /* 각 뷰포트 폭에서 페이지의 가로 넘침(scrollWidth > clientWidth)과 넘치는 요소를 확인한다.
-   결과는 <pre id="out">와 document.title에 기록한다. */
+   배포 직후 브라우저가 옛 CSS를 캐시하는 문제를 피하려고, 프레임 안의 스타일시트를
+   캐시 무효화된 URL로 다시 불러온 뒤 측정한다. 결과는 <pre id="out">와 document.title에 기록한다. */
 var TARGET = "../severance-pay/";
 var WIDTHS = [320, 360, 375, 390, 414, 768];
 var results = [];
@@ -43,6 +44,17 @@ function measure(iframe, width) {
   results.push({ width: width, client: de.clientWidth, scroll: de.scrollWidth, overflow: overflow, offenders: offenders });
 }
 
+function reloadCss(doc, cb) {
+  var olds = doc.querySelectorAll('link[rel="stylesheet"]');
+  for (var i = 0; i < olds.length; i++) olds[i].parentNode.removeChild(olds[i]);
+  var link = doc.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '../assets/style.css?fresh=' + Date.now();
+  link.onload = cb;
+  link.onerror = cb;
+  doc.head.appendChild(link);
+}
+
 WIDTHS.forEach(function (w) {
   var box = document.createElement("div");
   var h = document.createElement("h2");
@@ -50,13 +62,19 @@ WIDTHS.forEach(function (w) {
   var iframe = document.createElement("iframe");
   iframe.width = w;
   iframe.height = 700;
-  iframe.src = TARGET + "?w=" + w;
+  iframe.src = TARGET + "?w=" + w + "&t=" + Date.now();
   iframe.addEventListener("load", function () {
-    // 폰트·레이아웃 반영 뒤 측정
-    setTimeout(function () {
-      try { measure(iframe, w); } catch (e) { results.push({ width: w, error: String(e) }); }
+    try {
+      reloadCss(iframe.contentDocument, function () {
+        setTimeout(function () {
+          try { measure(iframe, w); } catch (e) { results.push({ width: w, error: String(e) }); }
+          if (++done === WIDTHS.length) report();
+        }, 250);
+      });
+    } catch (e) {
+      results.push({ width: w, error: String(e) });
       if (++done === WIDTHS.length) report();
-    }, 350);
+    }
   });
   box.appendChild(h);
   box.appendChild(iframe);
