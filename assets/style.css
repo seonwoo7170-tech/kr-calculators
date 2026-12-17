@@ -125,7 +125,7 @@ main { padding: 20px 0 8px; }
   color: var(--muted);
   pointer-events: none;
 }
-input[type="text"], input[type="number"] {
+input[type="text"], input[type="number"], input[type="date"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -455,6 +455,49 @@ details .answer p:last-child { margin-bottom: 0; }
 .tool .t-name { font-size: 15.5px; font-weight: 800; color: var(--ink); }
 .tool .t-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .tool .arrow { color: #c0c8d8; font-size: 18px; flex: none; }
+
+/* ── 2호기(퇴직금) 추가 ─────────────────── */
+input[type="date"] { padding: 0 14px; }
+input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+
+.fieldset-title {
+  margin: 24px 0 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brand-ink);
+  letter-spacing: 0.01em;
+}
+.fieldset-title.first { margin-top: 0; padding-top: 0; border-top: 0; }
+.fieldset-title .opt { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-2 .field + .field { margin-top: 0; }
+@media (max-width: 380px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-2 .field + .field { margin-top: 20px; }
+}
+
+.opt { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-left: 4px; }
+
+.rows li { flex-wrap: wrap; }
+.rows .v { text-align: right; }
+.rows .v .dim { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+
+.related {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7f9ff;
+  border: 1px solid #dfe6fb;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.related strong { color: var(--ink); }
+.related a { font-weight: 700; }
+.related .rrow { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
 
 @media (max-width: 420px) {
   .site-header h1 { font-size: 23px; }

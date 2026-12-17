@@ -3,9 +3,40 @@
 한국 노동·급여 실무 계산기를 모아 두는 정적 사이트입니다. 빌드 없이 HTML/CSS/JS만으로 동작하고, GitHub Pages로 배포됩니다.
 
 - 라이브: https://seonwoo7170-tech.github.io/kr-calculators/
-- 주휴수당 계산기: https://seonwoo7170-tech.github.io/kr-calculators/weekly-holiday-pay/
+- 퇴직금 계산기(2호기): https://seonwoo7170-tech.github.io/kr-calculators/severance-pay/
+- 주휴수당 계산기(1호기): https://seonwoo7170-tech.github.io/kr-calculators/weekly-holiday-pay/
 
-## 1호기 — 주휴수당 계산기
+## 2호기 — 퇴직금 계산기 (`severance-pay/`)
+
+### 입력
+| 항목 | 설명 |
+| --- | --- |
+| 입사일 · 퇴사일 | 재직일수 = 퇴사일 − 입사일 + 1 (초일 산입) |
+| 4주 평균 1주 소정근로시간 | 15시간 미만이면 초단시간근로자로 퇴직금 0원 |
+| 퇴직 전 3개월 급여 총액 | 산정기간에 지급된 임금 전액(기본급·제수당·연장/야간/휴일근로수당), 세전 |
+| 연간 상여금 총액(선택) | 직전 1년 지급액 → ×3/12 반영 |
+| 연간 연차미사용수당(선택) | 퇴직 전 발생·지급된 수당 → ×3/12 반영 |
+| 통상시급 · 1일 소정근로시간(선택) | 1일 통상임금 = 통상시급 × 1일 소정근로시간(기본 8) |
+
+### 계산식
+```
+재직일수 = 퇴사일 − 입사일 + 1
+산정기간 = (퇴사일 − 3개월) ~ (퇴사일 − 1일)   ← 초일 미산입, 실제 달력 일수(89~92일)
+임금총액 = 3개월 급여 + 연간상여금×3/12 + 연간연차수당×3/12
+1일 평균임금 = 임금총액 ÷ 산정기간 총일수
+적용 1일임금 = max(1일 평균임금, 1일 통상임금)   ← 통상임금 입력 시
+예상 퇴직금 = round(적용 1일임금 × 30 × 재직일수 ÷ 365)   (자격 충족 시, 세전)
+자격 = 재직일수 ≥ 365일 AND 4주 평균 1주 소정근로시간 ≥ 15시간
+```
+
+### 근거
+- 근로자퇴직급여 보장법 제4조 제1항(1년 미만·4주 평균 1주 15시간 미만 제외), 제8조 제1항(계속근로기간 1년에 30일분 이상), 제9조(14일 이내 지급), 제10조(3년 시효)
+- 근로기준법 제2조 제1항 제6호(평균임금 정의), 같은 조 제2항(통상임금이 더 크면 통상임금 적용)
+- 근로기준법 시행령 제2조 제1항(산정 제외기간), 제6조(통상임금)
+- 고용노동부 예규 제96호(연 단위 상여금 3/12 산입)
+- 평균임금 산정기간에 퇴직일(초일)은 포함하지 않음(대법원 96누5469)
+
+## 1호기 — 주휴수당 계산기 (`weekly-holiday-pay/`)
 
 ### 입력
 | 항목 | 설명 |
@@ -34,19 +65,32 @@
 ## 검증
 
 ```bash
-node tests/run.js        # 계산 엔진 7개 케이스
+node tests/severance-run.js        # 퇴직금 계산 엔진 8케이스 (1년 미만·딱 1년·3년+상여/연차수당·
+                                   # 통상임금 대체·2월 포함 92일·월급/일급 혼합·15시간 미만·윤년 366일)
+node tests/run.js                  # 주휴수당 계산 엔진 7개 케이스
+python3 tests/severance_reference.py   # 같은 8케이스를 Python(Decimal) 독립 구현으로 교차 검증
 ```
 
-브라우저 라이브 테스트 7건은 배포 후 실제 페이지에서 입력·계산으로 확인했습니다(2026-12-16).
+퇴직금 계산 엔진(`assets/severance-engine.js`)은 화면(`assets/severance-app.js`)과 분리되어 있고,
+브라우저와 Node 양쪽에서 같은 파일을 씁니다. 테스트가 통과하면 화면 계산도 같은 코드입니다.
+
+브라우저 라이브 테스트 7건은 배포 후 실제 페이지에서 입력·계산으로 확인했습니다(2026-12-16 · 주휴수당).
 
 ## 구조
 
 ```
-index.html                 계산기 목록
-weekly-holiday-pay/        주휴수당 계산기 (1호기)
-assets/style.css           공통 스타일
-assets/app.js              계산·화면 로직
-assets/og-weekly-holiday-pay.png  공유 이미지(1200×630)
-tests/engine.js, run.js    계산 엔진 및 테스트
+index.html                    계산기 목록(허브)
+severance-pay/                퇴직금 계산기 (2호기)
+weekly-holiday-pay/           주휴수당 계산기 (1호기)
+assets/style.css              공통 스타일
+assets/app.js                 주휴수당 계산·화면 로직
+assets/severance-engine.js    퇴직금 계산 엔진 (브라우저·Node 공용)
+assets/severance-app.js       퇴직금 화면 로직
+assets/og-severance-pay.png   공유 이미지(1200×630)
+assets/og-weekly-holiday-pay.png
+tests/engine.js, run.js       주휴수당 엔진 및 테스트
+tests/severance-run.js        퇴직금 엔진 테스트
+tests/severance_reference.py  퇴직금 Python 교차 검증
+tests/make_og*.py             공유 이미지 생성 스크립트
 robots.txt, sitemap.xml
 ```

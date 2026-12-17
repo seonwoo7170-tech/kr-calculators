@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>퇴직금 계산기 2026 | 평균임금·재직일수로 바로 계산</title>
+<meta name="description" content="입사일·퇴사일과 퇴직 전 3개월 급여만 넣으면 예상 퇴직금이 바로 계산됩니다. 1년·주 15시간 자격 판정, 3개월 총일수(89~92일) 자동 산정, 상여금·연차수당 3/12 가산, 평균임금이 통상임금보다 적을 때의 대체 적용(근로기준법 제2조 제2항)까지 반영합니다." />
+<meta name="keywords" content="퇴직금 계산기, 퇴직금 계산, 평균임금, 통상임금, 퇴직금 계산방법, 1년 미만 퇴직금, 상여금 3/12, 연차수당 3/12, 근로자퇴직급여 보장법" />
+<meta name="author" content="실무 계산기" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://seonwoo7170-tech.github.io/kr-calculators/severance-pay/" />
+<meta name="theme-color" content="#2454e6" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="실무 계산기" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="퇴직금 계산기 2026 — 평균임금·재직일수로 바로 계산" />
+<meta property="og:description" content="입사일·퇴사일과 퇴직 전 3개월 급여로 예상 퇴직금을 계산합니다. 1년·15시간 판정, 상여금·연차수당 3/12, 통상임금 대체 적용까지 반영." />
+<meta property="og:url" content="https://seonwoo7170-tech.github.io/kr-calculators/severance-pay/" />
+<meta property="og:image" content="https://seonwoo7170-tech.github.io/kr-calculators/assets/og-severance-pay.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="퇴직금 계산기 2026" />
+<meta name="twitter:description" content="평균임금·재직일수로 예상 퇴직금을 바로 계산" />
+<meta name="twitter:image" content="https://seonwoo7170-tech.github.io/kr-calculators/assets/og-severance-pay.png" />
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/style.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "퇴직금 계산기",
+      "url": "https://seonwoo7170-tech.github.io/kr-calculators/severance-pay/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "입사일·퇴사일과 퇴직 전 3개월 급여, 상여금·연차수당으로 예상 퇴직금과 1일 평균임금을 계산합니다. 근로자퇴직급여 보장법 제4조·제8조, 근로기준법 제2조·시행령 제2조 기준.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "계속근로기간 1년·1주 소정근로시간 15시간 자격 판정",
+        "재직일수와 퇴직 전 3개월 총일수(89~92일) 자동 계산",
+        "연간 상여금·연차미사용수당 3/12 가산",
+        "평균임금이 통상임금보다 적을 때 통상임금 대체 적용",
+        "1일 평균임금·예상 퇴직금(세전) 산출"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1년 미만으로 일하면 퇴직금이 전혀 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "퇴직금제도는 계속근로기간이 1년 이상인 근로자에게 적용됩니다(근로자퇴직급여 보장법 제4조 제1항 단서). 입사일부터 퇴사일까지 재직일수가 365일 미만이면 이 계산기에서도 퇴직금이 0원으로 나옵니다. 다만 취업규칙이나 근로계약에서 1년 미만 근로자에게도 퇴직금을 지급하기로 정했다면 그 약정이 우선합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주 15시간 미만 아르바이트도 퇴직금을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "4주간을 평균해 1주 소정근로시간이 15시간 미만인 초단시간근로자는 퇴직급여제도 적용 대상이 아닙니다(근로자퇴직급여 보장법 제4조 제1항 단서). 15시간 이상이면 근무 기간이 1년을 넘는 순간부터 퇴직금이 발생합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금은 언제까지 지급받아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사용자는 근로자가 퇴직한 후 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조). 다만 지급기일 연장에 대해 당사자 간 합의가 있으면 그 기일까지 지급할 수 있습니다. 받을 권리는 3년간 행사하지 않으면 시효로 소멸합니다(같은 법 제10조)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상여금과 연차수당은 왜 12분의 3만 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평균임금은 퇴직일 이전 3개월 임금으로 계산하는데, 상여금과 연차미사용수당은 1년 단위로 지급되어 3개월 안에 한 번만 잡히거나 아예 잡히지 않습니다. 그래서 실제 지급 시기와 상관없이 직전 1년간 지급받은 금액의 3/12(3개월분)을 임금총액에 넣습니다(고용노동부 예규 제96호, 상여금 관련 행정해석)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3개월 총일수가 89일, 90일, 92일로 달라지는 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평균임금 산정기간은 퇴직일에서 3개월을 뺀 같은 날부터 퇴직일 전날까지이고, 여기에 실제 달력 일수를 그대로 씁니다. 3개월 동안 큰달·작은달·2월이 어떻게 섞이느냐에 따라 총일수가 89~92일로 달라지고, 분모가 달라지면 1일 평균임금도 조금 달라집니다. 퇴직일 당일은 총일수에 넣지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "평균임금이 통상임금보다 적으면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평균임금 산정 기준임금이 통상임금보다 적으면 그 통상임금을 평균임금으로 봅니다(근로기준법 제2조 제2항). 휴직·결근으로 직전 3개월 급여가 줄어 평균임금이 낮아진 경우를 막기 위한 규정입니다. 이 계산기는 1일 통상임금을 입력하면 자동으로 큰 금액을 적용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직연금(DC·DB)에 가입돼 있으면 퇴직금은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 퇴직금제도 기준입니다. 확정급여형(DB)은 퇴직 시 이 계산기와 같은 방식으로 산정한 급여를 연금 또는 일시금으로 받고, 확정기여형(DC)은 매년 연간 임금총액의 1/12 이상을 사용자가 적립하며 운용 결과에 따라 받는 금액이 달라집니다. 가입한 제도가 무엇인지 먼저 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금을 받지 못하면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지급을 요구한 기록(문자·메일)을 남기고, 그래도 지급되지 않으면 관할 고용노동부 지청에 임금체불 진정을 낼 수 있습니다. 퇴직금 청구권은 3년간 행사하지 않으면 소멸하므로 퇴직일을 기준으로 기한을 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>실무 계산기</a>
+    <h1>퇴직금 계산기</h1>
+    <p>입사일·퇴사일과 퇴직 전 3개월 급여만 넣으면 예상 퇴직금(세전)이 바로 나옵니다.</p>
+    <div class="pills">
+      <span class="pill">계속근로 1년 · 주 15시간 이상</span>
+      <span class="pill">근로자퇴직급여 보장법 제8조</span>
+      <span class="pill">세전 기준</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <form class="card calc-card" id="calcForm" novalidate>
+
+    <h2 class="fieldset-title first">재직 기간</h2>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label" for="hireDate">입사일<span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="date" id="hireDate" name="hireDate" autocomplete="off" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="retireDate">퇴사일<span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="date" id="retireDate" name="retireDate" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+    <p class="field-help" id="dateHelp">
+      퇴사일은 마지막 근무일(퇴직일) 기준입니다. 재직일수는 입사일과 퇴사일을 모두 포함해 세고, 평균임금 산정기간은 퇴사일 3개월 전부터 퇴사일 전날까지입니다.
+    </p>
+
+    <div class="field">
+      <label class="field-label" for="weeklyHours">4주 평균 1주 소정근로시간<span class="req">*</span></label>
+      <p class="field-help" id="weeklyHelp">
+        근무시간이 불규칙하면 4주 평균으로 판단하며, 연장근로를 뺀 근로계약상 소정근로시간을 넣습니다. 15시간 미만(초단시간근로자)이면 퇴직금이 발생하지 않습니다.
+      </p>
+      <div class="input-wrap">
+        <input type="text" id="weeklyHours" name="weeklyHours" inputmode="decimal" autocomplete="off"
+               placeholder="예: 40" aria-describedby="weeklyHelp" />
+        <span class="unit">시간</span>
+      </div>
+    </div>
+
+    <h2 class="fieldset-title">퇴직 전 3개월 급여</h2>
+
+    <div class="field">
+      <label class="field-label" for="pay3M">퇴직 전 3개월 급여 총액<span class="req">*</span></label>
+      <p class="field-help" id="pay3MHelp">
+        산정기간(퇴사일 3개월 전 ~ 퇴사일 전날)에 실제로 지급된 임금 전액입니다. 기본급과 각종 수당, 연장·야간·휴일근로수당을 합한 <strong>세전</strong> 금액을 넣으세요.
+      </p>
+      <div class="input-wrap">
+        <input type="text" id="pay3M" name="pay3M" inputmode="numeric" autocomplete="off"
+               placeholder="예: 9000000" aria-describedby="pay3MHelp" />
+        <span class="unit">원</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label" for="annualBonus">연간 상여금 총액<span class="opt">(선택)</span></label>
+        <div class="input-wrap">
+          <input type="text" id="annualBonus" name="annualBonus" inputmode="numeric" autocomplete="off"
+                 placeholder="예: 6000000" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="annualLeavePay">연간 연차미사용수당<span class="opt">(선택)</span></label>
+        <div class="input-wrap">
+          <input type="text" id="annualLeavePay" name="annualLeavePay" inputmode="numeric" autocomplete="off"
+                 placeholder="예: 600000" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+    </div>
+    <p class="field-help">
+      직전 1년 동안 지급받은 금액을 넣으면 3/12(3개월분)만 임금총액에 더합니다. 퇴직으로 새로 발생한 연차수당은 평균임금에 넣지 않습니다.
+    </p>
+
+    <h2 class="fieldset-title">통상임금 <span class="opt">(선택 · 평균임금보다 적을 때 대체 적용)</span></h2>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label" for="ordinaryHourly">통상시급</label>
+        <div class="input-wrap">
+          <input type="text" id="ordinaryHourly" name="ordinaryHourly" inputmode="numeric" autocomplete="off"
+                 placeholder="예: 12000" aria-describedby="ordinaryHelp" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="dailyHours">1일 소정근로시간</label>
+        <div class="input-wrap">
+          <input type="text" id="dailyHours" name="dailyHours" inputmode="decimal" autocomplete="off"
+                 value="8" />
+          <span class="unit">시간</span>
+        </div>
+      </div>
+    </div>
+    <p class="field-help" id="ordinaryHelp">
+      월 통상임금만 알고 있으면 209로 나눈 값을 통상시급으로 넣으세요(예: 월 300만원 → 3,000,000 ÷ 209 ≈ 14,354원). 비워 두면 평균임금만으로 계산하며, 통상임금이 더 클 때의 대체 적용(근로기준법 제2조 제2항)은 반영되지 않습니다.
+    </p>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="calcBtn">계산하기</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">초기화</button>
+    </div>
+
+    <p class="error" id="error" role="alert"></p>
+  </form>
+
+  <section class="result" id="result" aria-live="polite">
+    <div class="result-head">
+      <span class="label">예상 퇴직금 (세전)</span>
+      <span class="result-amount" id="payMain">0원</span>
+    </div>
+
+    <p class="result-hl" id="headline"></p>
+
+    <ul class="rows">
+      <li><span class="k">재직일수 (입사일~퇴사일)</span><span class="v" id="rowService">-</span></li>
+      <li><span class="k">평균임금 산정기간</span><span class="v" id="rowPeriod">-</span></li>
+      <li><span class="k">3개월 급여 총액</span><span class="v" id="rowPay3M">-</span></li>
+      <li><span class="k">연간 상여금 × 3/12</span><span class="v" id="rowBonus">-</span></li>
+      <li><span class="k">연간 연차수당 × 3/12</span><span class="v" id="rowLeave">-</span></li>
+      <li><span class="k">산정 임금 총액</span><span class="v" id="rowTotal">-</span></li>
+      <li><span class="k">1일 평균임금</span><span class="v" id="rowAvg">-</span></li>
+      <li><span class="k">1일 통상임금</span><span class="v" id="rowOrd">-</span></li>
+      <li><span class="k">적용 1일 임금</span><span class="v" id="rowApplied">-</span></li>
+    </ul>
+
+    <div class="note" id="resultNote"></div>
+  </section>
+
+  <div class="related" id="related">
+    <strong>함께 쓰는 계산기</strong>
+    <div class="rrow">
+      <a href="../weekly-holiday-pay/">주휴수당 계산기</a>
+      <a href="../">계산기 모음</a>
+    </div>
+    <p style="margin:6px 0 0">아르바이트·단시간 근로자의 주휴수당과 월급 환산액은 주휴수당 계산기에서 확인할 수 있습니다.</p>
+  </div>
+
+  <section class="section" id="how">
+    <h2><span class="n">1</span>계산 방법</h2>
+    <p>퇴직금은 퇴직 전 3개월의 평균임금을 기준으로, 계속근로기간 1년에 30일분씩 지급합니다. 아래 순서로 계산합니다.</p>
+
+    <div class="formula">
+      ① 재직일수 = <code>퇴사일 − 입사일 + 1</code> (입사일·퇴사일 모두 포함)<br />
+      ② 평균임금 산정기간 = <code>퇴사일 3개월 전 ~ 퇴사일 전날</code> → 총일수 <code>89~92일</code><br />
+      ③ 임금총액 = <code>3개월 급여 + 연간 상여금 × 3/12 + 연간 연차미사용수당 × 3/12</code><br />
+      ④ 1일 평균임금 = <code>임금총액 ÷ 산정기간 총일수</code><br />
+      ⑤ 1일 평균임금이 1일 통상임금보다 적으면 → <code>1일 통상임금</code>을 적용<br />
+      ⑥ 예상 퇴직금 = <code>적용 1일임금 × 30일 × 재직일수 ÷ 365</code>
+    </div>
+
+    <p class="muted">재직일수는 1년을 365일로 환산해 비례 계산합니다. 퇴사일이 입사일과 같은 달·같은 날이면 재직일수가 365일 이상이어도 기간 판정이 달라질 수 있으니, 정확한 퇴직일(마지막 근무일)을 넣어 주세요.</p>
+
+    <div class="example">
+      <strong>예시</strong> — 입사 2022-03-01, 퇴사 2025-03-01, 3개월 급여 9,300,000원, 연간 상여금 6,000,000원, 연간 연차수당 600,000원<br />
+      재직일수 1,097일 · 산정기간 90일<br />
+      임금총액 = 9,300,000 + 1,500,000 + 150,000 = 10,950,000원<br />
+      1일 평균임금 = 10,950,000 ÷ 90 = <strong>121,666.67원</strong><br />
+      예상 퇴직금 = 121,666.67 × 30 × 1,097 ÷ 365 = <strong>10,970,000원</strong>
+    </div>
+  </section>
+
+  <section class="section" id="eligibility">
+    <h2><span class="n">2</span>퇴직금 자격 조건</h2>
+    <p>퇴직급여제도는 <strong>계속근로기간 1년 이상</strong>이면서 <strong>4주간을 평균해 1주 소정근로시간이 15시간 이상</strong>인 근로자에게 적용됩니다.</p>
+    <ul class="law-list">
+      <li><strong>1년 미만</strong>은 퇴직급여제도 설정 의무 대상이 아니어서 퇴직금이 발생하지 않습니다.</li>
+      <li><strong>주 15시간 미만(초단시간근로자)</strong>도 제외 대상입니다. 4주 평균으로 판단하므로 어떤 주는 15시간을 넘고 어떤 주는 못 미쳐도 평균이 15시간 이상이면 대상입니다.</li>
+      <li>1년을 채우는 시점은 입사일부터 세며, 1년이 되는 날 이후에 퇴직하면 1년분(30일분)부터 비례해 계산합니다.</li>
+    </ul>
+    <div class="disclaimer">
+      <strong>참고용 안내</strong><br />
+      본 계산기는 참고용이며 법률 자문이 아닙니다. 실제 퇴직금은 근로계약, 취업규칙, 급여 지급 내역, 퇴직연금 가입 여부에 따라 달라질 수 있습니다.
+    </div>
+  </section>
+
+  <section class="section" id="wage">
+    <h2><span class="n">3</span>평균임금과 상여금·연차수당</h2>
+    <p>평균임금은 <strong>퇴직일 이전 3개월에 지급된 임금 총액</strong>을 그 기간의 총일수로 나눈 금액입니다(근로기준법 제2조 제1항 제6호). 기본급뿐 아니라 매달 지급된 수당, 연장·야간·휴일근로수당도 포함합니다.</p>
+    <p>상여금과 연차미사용수당은 지급 주기가 1년 단위라 3개월 안에 들어오지 않을 수 있으므로, <strong>직전 1년간 지급액의 3/12</strong>을 임금총액에 넣습니다. 지급 의무가 있는 상여금(취업규칙·단체협약에 정해졌거나 계속 지급해 온 경우)이 대상입니다.</p>
+    <p class="muted">퇴직으로 비로소 발생한 연차수당은 퇴직 전에 지급된 임금이 아니라서 평균임금에 넣지 않고, 퇴직금과 별도로 정산합니다. 수습기간, 사용자 귀책 휴업, 육아휴직, 업무상 재해 요양 같은 기간이 3개월 안에 있으면 그 기간과 그 기간의 임금을 빼고 계산합니다(근로기준법 시행령 제2조 제1항).</p>
+    <p class="muted">1일 통상임금은 통상시급에 1일 소정근로시간을 곱해 구합니다(근로기준법 시행령 제6조). 월급제에서 통상시급은 보통 월 통상임금을 209시간으로 나눠 구합니다.</p>
+  </section>
+
+  <section class="section" id="faq">
+    <h2><span class="n">4</span>자주 묻는 질문</h2>
+
+    <details>
+      <summary>1년 미만으로 일하면 퇴직금이 전혀 없나요?</summary>
+      <div class="answer">
+        <p>퇴직금제도는 계속근로기간이 1년 이상인 근로자에게 적용됩니다(근로자퇴직급여 보장법 제4조 제1항 단서). 입사일부터 퇴사일까지 재직일수가 365일 미만이면 이 계산기에서도 퇴직금이 0원으로 나옵니다.</p>
+        <p>다만 취업규칙이나 근로계약에서 1년 미만 근로자에게도 퇴직금을 지급하기로 정했다면 그 약정이 우선합니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>주 15시간 미만 아르바이트도 퇴직금을 받을 수 있나요?</summary>
+      <div class="answer">
+        <p>4주간을 평균해 1주 소정근로시간이 15시간 미만인 초단시간근로자는 퇴직급여제도 적용 대상이 아닙니다(근로자퇴직급여 보장법 제4조 제1항 단서). 15시간 이상이면 근무 기간이 1년을 넘는 순간부터 퇴직금이 발생합니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>퇴직금은 언제까지 지급받아야 하나요?</summary>
+      <div class="answer">
+        <p>사용자는 근로자가 퇴직한 후 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조). 다만 지급기일 연장에 대해 당사자 간 합의가 있으면 그 기일까지 지급할 수 있습니다.</p>
+        <p>받을 권리는 3년간 행사하지 않으면 시효로 소멸합니다(같은 법 제10조).</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>상여금과 연차수당은 왜 12분의 3만 넣나요?</summary>
+      <div class="answer">
+        <p>평균임금은 퇴직일 이전 3개월 임금으로 계산하는데, 상여금과 연차미사용수당은 1년 단위로 지급되어 3개월 안에 한 번만 잡히거나 아예 잡히지 않습니다. 그래서 실제 지급 시기와 상관없이 직전 1년간 지급받은 금액의 3/12(3개월분)을 임금총액에 넣습니다(고용노동부 예규 제96호, 상여금 관련 행정해석).</p>
+        <p>지급 의무가 없는 일시적·임시적 금품은 임금총액에 넣지 않습니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>3개월 총일수가 89일, 90일, 92일로 달라지는 이유는?</summary>
+      <div class="answer">
+        <p>평균임금 산정기간은 퇴직일에서 3개월을 뺀 같은 날부터 퇴직일 전날까지이고, 여기에 실제 달력 일수를 그대로 씁니다. 3개월 동안 큰달·작은달·2월이 어떻게 섞이느냐에 따라 총일수가 89~92일로 달라지고, 분모가 달라지면 1일 평균임금도 조금 달라집니다.</p>
+        <p>퇴직일 당일(초일)은 총일수에 넣지 않습니다(대법원 96누5469 판결).</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>평균임금이 통상임금보다 적으면 어떻게 되나요?</summary>
+      <div class="answer">
+        <p>평균임금 산정 기준임금이 통상임금보다 적으면 그 통상임금을 평균임금으로 봅니다(근로기준법 제2조 제2항). 휴직·결근으로 직전 3개월 급여가 줄어 평균임금이 낮아진 경우를 막기 위한 규정입니다.</p>
+        <p>이 계산기는 1일 통상임금을 입력하면 자동으로 큰 금액을 적용하고, 어느 쪽을 적용했는지 결과에 표시합니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>퇴직연금(DC·DB)에 가입돼 있으면 퇴직금은 어떻게 되나요?</summary>
+      <div class="answer">
+        <p>이 계산기는 퇴직금제도 기준입니다. 확정급여형(DB)은 퇴직 시 이 계산기와 같은 방식으로 산정한 급여를 연금 또는 일시금으로 받고, 확정기여형(DC)은 매년 연간 임금총액의 1/12 이상을 사용자가 적립하며 운용 결과에 따라 받는 금액이 달라집니다.</p>
+        <p>가입한 제도가 무엇인지 먼저 확인하세요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>퇴직금을 받지 못하면 어떻게 하나요?</summary>
+      <div class="answer">
+        <p>지급을 요구한 기록(문자·메일)을 남기고, 그래도 지급되지 않으면 관할 고용노동부 지청에 임금체불 진정을 낼 수 있습니다. 퇴직금 청구권은 3년간 행사하지 않으면 소멸하므로 퇴직일을 기준으로 기한을 확인하세요.</p>
+        <p class="muted">이 계산기는 참고 자료이며 법률 자문이 아닙니다. 개별 사안은 노무사·고용노동부 상담(1350)을 통해 확인하세요.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="law">
+    <h2><span class="n">5</span>법적 근거</h2>
+    <ul class="law-list">
+      <li><strong>근로자퇴직급여 보장법 제4조 제1항</strong> — 사용자는 퇴직하는 근로자에게 급여를 지급하기 위해 퇴직급여제도 중 하나 이상을 설정해야 합니다. 다만 계속근로기간이 1년 미만인 근로자, 4주간을 평균해 1주간의 소정근로시간이 15시간 미만인 근로자는 제외합니다.</li>
+      <li><strong>근로자퇴직급여 보장법 제8조 제1항</strong> — 퇴직금제도를 설정하려는 사용자는 계속근로기간 1년에 대하여 30일분 이상의 평균임금을 퇴직금으로 지급할 수 있는 제도를 설정해야 합니다.</li>
+      <li><strong>근로자퇴직급여 보장법 제9조</strong> — 퇴직금은 근로자가 퇴직한 후 14일 이내에 지급해야 합니다.</li>
+      <li><strong>근로자퇴직급여 보장법 제10조</strong> — 퇴직금을 받을 권리는 3년간 행사하지 않으면 시효로 소멸합니다.</li>
+      <li><strong>근로기준법 제2조 제1항 제6호</strong> — 평균임금은 이를 산정해야 할 사유가 발생한 날 이전 3개월 동안에 그 근로자에게 지급된 임금의 총액을 그 기간의 총일수로 나눈 금액입니다.</li>
+      <li><strong>근로기준법 제2조 제2항</strong> — 제1항 제6호에 따른 평균임금 산정 기준임금이 통상임금보다 적으면 그 통상임금액을 평균임금으로 합니다.</li>
+      <li><strong>근로기준법 시행령 제2조 제1항</strong> — 수습기간(3개월 이내), 사용자 귀책 휴업, 출산전후휴가, 업무상 부상·질병 요양, 육아휴직, 쟁의행위, 병역 의무, 승인받은 휴업 기간 등은 그 기간과 그 기간의 임금을 산정기간과 임금총액에서 뺍니다.</li>
+      <li><strong>근로기준법 시행령 제6조</strong> — 통상임금은 근로자에게 정기적·일률적으로 소정근로 또는 총근로에 대하여 지급하기로 정한 시간급·일급·주급·월급 또는 도급 금액입니다.</li>
+      <li><strong>고용노동부 예규 제96호(평균임금 산정상의 상여금 취급요령)</strong> — 연 단위로 지급되는 상여금은 직전 1년 지급액의 3/12을 평균임금 산정 기준임금에 넣습니다.</li>
+    </ul>
+    <div class="disclaimer">
+      <strong>참고용 안내</strong><br />
+      본 계산기는 참고용이며, 실제 퇴직금은 근로계약·취업규칙, 급여 지급 내역, 산정 제외기간, 퇴직연금 가입 여부에 따라 달라질 수 있습니다.
+    </div>
+    <p class="updated">최종 확인: 2026년 12월 17일 · 근로자퇴직급여 보장법·근로기준법 시행령 기준</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <p>© 2026 실무 계산기 · 근로자퇴직급여 보장법 제4조·제8조, 근로기준법 제2조 기준</p>
+    <nav>
+      <a href="../">계산기 모음</a>
+      <a href="../weekly-holiday-pay/">주휴수당 계산기</a>
+      <a href="../#about">이용 안내</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/severance-engine.js"></script>
+<script src="../assets/severance-app.js" defer></script>
+</body>
+</html>
