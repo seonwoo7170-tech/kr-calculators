@@ -2,9 +2,9 @@
 
 한국 노동·급여 실무 계산기를 모아 두는 정적 사이트입니다. 빌드 없이 HTML/CSS/JS만으로 동작하고, GitHub Pages로 배포됩니다.
 
-- 라이브: https://seonwoo7170-tech.github.io/kr-calculators/
-- 퇴직금 계산기(2호기): https://seonwoo7170-tech.github.io/kr-calculators/severance-pay/
-- 주휴수당 계산기(1호기): https://seonwoo7170-tech.github.io/kr-calculators/weekly-holiday-pay/
+- 라이브: https://calc.5minutes-info.com/
+- 퇴직금 계산기(2호기): https://calc.5minutes-info.com/severance-pay/
+- 주휴수당 계산기(1호기): https://calc.5minutes-info.com/weekly-holiday-pay/
 
 ## 2호기 — 퇴직금 계산기 (`severance-pay/`)
 
