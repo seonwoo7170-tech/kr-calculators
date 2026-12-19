@@ -206,7 +206,11 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    run(wageEl.value, hoursEl.value);
+    try {
+      run(wageEl.value, hoursEl.value);
+    } catch (err) {
+      showError("계산 중 오류가 발생했습니다. 새로고침 후 다시 시도해 주세요.", null);
+    }
   });
 
   $("resetBtn").addEventListener("click", function () {

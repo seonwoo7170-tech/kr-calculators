@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JLPSK6SD6K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JLPSK6SD6K');
+</script>
+
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503212673862338" crossorigin="anonymous"></script>
 <title>주휴수당 계산기 2026 | 시급·주 소정근로시간으로 바로 계산</title>
 <meta name="description" content="시급과 4주 평균 1주 소정근로시간을 넣으면 주휴시간과 주휴수당이 바로 계산됩니다. 주 15시간 기준, 근로기준법 시행령 별표 2의 비례 산정, 2026·2027년 최저시급(10,320원·10,700원), 월 환산 금액까지 확인하세요." />
@@ -99,7 +108,7 @@
 
 <main class="wrap">
 
-  <form class="card calc-card" id="calcForm" novalidate>
+  <form class="card calc-card" id="calcForm" novalidate onsubmit="return false;">
     <div class="field">
       <label class="field-label" for="wage">시급 (원)<span class="req">*</span></label>
       <div class="field-help">
@@ -153,6 +162,8 @@
 
     <p class="error" id="error" role="alert"></p>
   </form>
+
+  <p style="margin:10px 4px 0;font-size:13px;color:var(--muted)">입력값은 브라우저에서만 처리되며 외부로 전송되지 않습니다(방문 통계 GA4만 수집).</p>
 
   <section class="result" id="result" aria-live="polite">
     <div class="result-head">

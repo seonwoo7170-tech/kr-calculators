@@ -181,15 +181,19 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!requiredFilled()) {
-      var missing = !hireEl.value ? hireEl
-        : !retireEl.value ? retireEl
-        : weeklyEl.value.trim() === "" ? weeklyEl
-        : pay3MEl;
-      showError("입사일·퇴사일·주 소정근로시간·3개월 급여 총액을 모두 입력해 주세요.", missing);
-      return;
+    try {
+      if (!requiredFilled()) {
+        var missing = !hireEl.value ? hireEl
+          : !retireEl.value ? retireEl
+          : weeklyEl.value.trim() === "" ? weeklyEl
+          : pay3MEl;
+        showError("입사일·퇴사일·주 소정근로시간·3개월 급여 총액을 모두 입력해 주세요.", missing);
+        return;
+      }
+      run();
+    } catch (err) {
+      showError("계산 중 오류가 발생했습니다. 새로고침 후 다시 시도해 주세요.", null);
     }
-    run();
   });
 
   $("resetBtn").addEventListener("click", function () {
