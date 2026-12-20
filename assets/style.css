@@ -556,3 +556,26 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: p
   display: block !important;
   min-height: 90px;
 }
+
+/* ── 쿠팡 파트너스 다이나믹 배너: 넓은 데스크톱 우측 사이드 레일 ── */
+.coupang-rail {
+  display: none;
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  width: 160px;
+  z-index: 40;
+}
+.coupang-rail-slot { width: 160px; min-height: 600px; }
+.coupang-rail-note {
+  margin: 8px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #475467;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1280px) { .coupang-rail { display: block; } }
+.coupang-rail.coupang-rail-off { display: none !important; }

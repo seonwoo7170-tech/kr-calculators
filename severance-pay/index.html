@@ -455,5 +455,46 @@
 
 <script src="../assets/severance-engine.js"></script>
 <script src="../assets/severance-app.js" defer></script>
+
+<!-- 쿠팡 파트너스 다이나믹 배너(5minutes-사이드바): 1280px 이상 데스크톱 여백에만 표시 -->
+<aside class="coupang-rail" id="coupang-rail" aria-label="쿠팡 파트너스 배너">
+  <div class="coupang-rail-slot" id="coupang-rail-slot"></div>
+  <p class="coupang-rail-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</aside>
+<script>
+(function () {
+  var rail = document.getElementById("coupang-rail");
+  if (!rail) return;
+  var slot = document.getElementById("coupang-rail-slot");
+  var mq = window.matchMedia("(min-width: 1280px)");
+  var loaded = false;
+  function load() {
+    if (loaded || !mq.matches) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "https://ads-partners.coupang.com/g.js";
+    s.async = true;
+    s.onload = function () {
+      if (!window.PartnersCoupang) return;
+      try {
+        new window.PartnersCoupang.G({"id":1069596,"template":"carousel","trackingCode":"AF2101662","width":"160","height":"600","tsource":"","container":"#coupang-rail-slot"});
+      } catch (e) {}
+    };
+    slot.appendChild(s);
+  }
+  if (mq.matches) load();
+  if (mq.addEventListener) mq.addEventListener("change", load);
+  else if (mq.addListener) mq.addListener(load);
+  var race = document.getElementById("screen-race");
+  if (race && window.MutationObserver) {
+    var sync = function () {
+      rail.classList.toggle("coupang-rail-off", race.classList.contains("active"));
+    };
+    new MutationObserver(sync).observe(race, { attributes: true, attributeFilter: ["class"] });
+    sync();
+  }
+})();
+</script>
+
 </body>
 </html>
