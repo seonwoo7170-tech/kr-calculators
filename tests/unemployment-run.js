@@ -140,6 +140,10 @@ const s4 = B("2026-12-18", "2026-12-19", 120);
 check("실업인정일이 토요일이면 다음 월요일로 조정", s4.ok && s4.rounds[0].adjusted === true && sandbox.ymdStr(s4.rounds[0].nominalDate) === "2027-01-02" && sandbox.ymdStr(s4.rounds[0].date) === "2027-01-04", ymdList(s4));
 check("주말 조정으로 늘어난 인정대상일 반영", s4.rounds[0].grantedDays === 10 && sandbox.ymdStr(s4.rounds[0].periodStart) === "2026-12-26", `${s4.rounds[0].grantedDays}일`);
 
+// 금요일 실업인정일 → 예상 입금일은 주말을 건너 다음 월요일
+const s4b = B("2026-12-24", "2026-12-25", 120);
+check("금요일 실업인정일이면 예상 입금일이 다음 주 월요일", sandbox.ymdStr(s4b.rounds[0].date) === "2027-01-08" && sandbox.ymdStr(s4b.rounds[0].depositDate) === "2027-01-11", sandbox.ymdStr(s4b.rounds[0].depositDate));
+
 // 신청일 미입력: 퇴사일 다음 날(주말이면 다음 월요일)
 const s5 = B("2026-12-18", "", 120);
 check("신청일 미입력 → 퇴사일 다음 날(12-19 토)을 다음 월요일(12-21)로 가정", s5.ok && s5.applyAssumed === true && s5.applyShifted === true && sandbox.ymdStr(s5.applyDate) === "2026-12-21");
