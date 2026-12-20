@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JLPSK6SD6K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JLPSK6SD6K');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8503212673862338" crossorigin="anonymous"></script>
+<title>실업급여 계산기 2026 - 자진퇴사 시 수급 요건·예상 수령액</title>
+<meta name="description" content="자진퇴사 예외 사유 체크리스트와 2026·2027년 구직급여 예상액, 퇴사일·신청일 기준 차수별 실업인정일·예상 입금일·구직활동 횟수 일정을 계산합니다. 입력값은 브라우저에서만 처리되며 외부로 전송되지 않습니다. 다만 방문 통계(GA4)는 수집됩니다." />
+<meta name="keywords" content="실업급여 계산기, 실업급여 모의계산기, 자진퇴사 실업급여 조건, 구직급여 상한액 하한액, 소정급여일수, 실업인정일, 실업급여 입금일, 재취업활동 횟수, 2026 실업급여, 2027 실업급여" />
+<meta name="author" content="실무 계산기" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://calc.5minutes-info.com/unemployment-benefit/" />
+<meta name="theme-color" content="#2454e6" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="실무 계산기" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="실업급여 계산기 2026 - 자진퇴사 시 수급 요건·예상 수령액" />
+<meta property="og:description" content="자진퇴사 예외 사유·증빙 확인부터 2026·2027년 구직급여 예상액, 퇴사일·신청일 기준 차수별 실업인정일·예상 입금일·구직활동 횟수 일정까지 한 번에 확인하세요." />
+<meta property="og:url" content="https://calc.5minutes-info.com/unemployment-benefit/" />
+<meta property="og:image" content="https://calc.5minutes-info.com/assets/og-severance-pay.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="실업급여 계산기 2026 - 자진퇴사 시 수급 요건·예상 수령액" />
+<meta name="twitter:description" content="자진퇴사 예외 사유 체크리스트, 구직급여 모의계산, 차수별 실업인정일·예상 입금일 일정" />
+<meta name="twitter:image" content="https://calc.5minutes-info.com/assets/og-severance-pay.png" />
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/style.css" />
+
+<style>
+  .privacy-banner {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #eef4ff;
+    border: 1px solid #c9dbff;
+    color: #1b3a7a;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .checklist-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #dce2ec;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex: 0 0 auto;
+    accent-color: #2454e6;
+  }
+  .check-item strong {
+    display: block;
+    color: #111827;
+  }
+  .check-item span.sub {
+    display: block;
+    font-size: 14px;
+    color: #4b5563;
+    margin-top: 2px;
+  }
+  .checklist-result {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #dce2ec;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .checklist-result ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .checklist-result li + li {
+    margin-top: 6px;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mode-tab {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .mode-tab.active {
+    background: #2454e6;
+    border-color: #2454e6;
+    color: #fff;
+    font-weight: 600;
+  }
+  .notice-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .calc-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn-primary {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: #2454e6;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .result-panel {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #f5f8ff;
+    border: 1px solid #c9dbff;
+  }
+  .result-main {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .result-amount {
+    margin-top: 4px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1d4ed8;
+    line-height: 1.3;
+  }
+  .result-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #dce6fb;
+  }
+  .result-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e6edfc;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .result-list li span:last-child {
+    font-weight: 600;
+    text-align: right;
+  }
+  .ad-safe-zone {
+    margin: 56px 0;
+    min-height: 100px;
+  }
+  .data-table-wrap {
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+    border: 1px solid #dce2ec;
+    text-align: center;
+  }
+  .data-table th {
+    background: #f8fafc;
+    font-weight: 600;
+  }
+  .cross-link {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #dce2ec;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .cross-link a {
+    color: #2454e6;
+    font-weight: 600;
+  }
+  .schedule-table th,
+  .schedule-table td {
+    font-size: 13px;
+    padding: 7px 8px;
+    vertical-align: top;
+  }
+  .schedule-table th {
+    white-space: nowrap;
+  }
+  .schedule-table td.num {
+    white-space: nowrap;
+  }
+  .sched-shift {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #9a3412;
+  }
+  .schedule-note-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .schedule-note-list li + li {
+    margin-top: 5px;
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "실업급여 계산기",
+      "url": "https://calc.5minutes-info.com/unemployment-benefit/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "자진퇴사 예외 사유 30초 체크리스트·증빙 안내와 2026·2027년 이직자 기준 구직급여 일액, 소정급여일수, 예상 총액, 퇴사일·신청일 기반 차수별 실업인정일·예상 입금일·재취업활동 횟수 일정을 계산하는 모의계산기입니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "자진퇴사 예외 사유 6대 대표 유형 체크리스트 및 사유별 증빙 안내",
+        "2026·2027년 이직자 구직급여 상·하한액 및 하한 우선 적용(고용보험법 제46조 제2항)",
+        "소정근로시간(4~8시간 보정) 비례 하한액 계산",
+        "만 50세·장애인 여부 및 피보험기간별 소정급여일수(120~270일) 산정",
+        "퇴사일·수급자격 신청일 기반 대기기간 7일, 1차~전체 차수 실업인정일·예상 입금일·재취업활동 횟수 일정 계산"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "자진퇴사도 실업급여를 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원칙적으로 비자발적 이직이 대상이지만, 고용보험법 시행규칙 [별표 2]의 정당한 이직 사유(임금체불, 왕복 3시간 이상 통근곤란, 직장 내 괴롭힘·성희롱, 본인 질병·부상, 임신·출산·육아·가족 간호, 권고사직·계약만료 등)에 해당하고 객관적 증빙을 갖추면 수급 가능성이 있습니다. 최종 수급 여부는 관할 고용센터(1350)에서 판정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실업인정일과 예상 입금일은 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실업신고일(수급자격 신청일)부터 7일간은 대기기간이고, 1차 실업인정일은 신청일부터 14일이 되는 날입니다. 2차·3차는 직전 실업인정일 다음 날부터 28일이 되는 날이고, 4차 이후는 7~28일 범위에서 고용센터 담당자가 지정합니다. 구직급여는 통상 실업인정일 다음 날(처리 사정에 따라 1~3영업일 내) 지정 계좌로 입금되며, 실제 일정은 수급자격증과 고용센터 안내에 따릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 상한액 개정안(약 70,568원)은 왜 계산에 바로 안 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고용노동부 공고 제2026-446호 개정안은 현재 입법예고 단계이며 공포 전입니다. 실제 공포·시행 전까지는 현행 시행령 제68조의 상한액(68,100원)이 기준이므로, 계산기에서는 2027년 8시간 기준 하한액 68,480원이 우선 적용되도록 구현했고 공포 시 상수를 갱신합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 급여나 체크리스트 선택 내용은 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입력값과 계산 결과는 브라우저에서만 처리되며 외부로 전송되지 않습니다. 다만 방문 통계(GA4)는 수집됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="dot"></span>실무 계산기</a>
+    <h1>실업급여 계산기 2026</h1>
+    <p>자진퇴사 예외 사유 30초 체크, 2026·2027년 기준 구직급여 예상액, 퇴사일·신청일 기반 차수별 실업인정일·예상 입금일·재취업활동 횟수 일정을 한 화면에서 확인하는 참고용 계산기입니다.</p>
+    <div class="pills">
+      <span class="pill">기준일 2026-12-20</span>
+      <span class="pill">고용보험법 §44·§46·§49 · 시행령 §68</span>
+      <span class="pill">실업인정 일정 포함</span>
+      <span class="pill">모의계산·참고치</span>
+    </div>
+    <div class="privacy-banner" id="topPrivacyNotice">
+      <strong>기준·개인정보 안내</strong><br />
+      · 이 계산기는 현행 법령 기준 모의계산입니다(2026년 상한 68,100원·8시간 하한 66,048원 / 2027년 현행 상한 68,100원보다 높은 8시간 하한 68,480원 우선 적용).<br />
+      · 논의 중인 고용보험 개편안은 반영하지 않았으며, 확정·시행되면 기준이 달라질 수 있습니다.<br />
+      · <strong>포함 범위:</strong> 구직급여 모의계산 전용이며 조기재취업수당 등 기타 급여는 포함되지 않습니다.<br />
+      · 입력값과 계산 결과는 브라우저에서만 처리되며 외부로 전송되지 않습니다. 다만 방문 통계(GA4)는 수집됩니다.
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. 자진퇴사 예외 사유 30초 체크리스트 (선행 배치) -->
+  <section class="card calc-card" id="checklistSection" aria-labelledby="checklistTitle">
+    <h2 class="fieldset-title first" id="checklistTitle">1. 자진퇴사 예외 사유 30초 체크리스트</h2>
+    <p class="field-help">
+      <strong>공통 기본 요건:</strong> ① 이직 전 18개월(초단시간 24개월) 내 피보험단위기간 <strong>180일 이상</strong>, ② 근로의사·능력 보유 및 적극적 구직활동. 아래 항목 중 본인에게 해당하는 사유를 선택하면 필요 증빙과 수급 가능성을 안내합니다(최종 판정은 관할 고용센터 · 국번 없이 1350).
+    </p>
+
+    <div class="checklist-group-label" style="font-size:13px;font-weight:700;color:#475569;margin-bottom:8px;">[자진퇴사 예외 사유 · 시행규칙 별표 2]</div>
+    <div class="checklist-grid" id="resignChecklist">
+      <label class="check-item">
+        <input type="checkbox" name="resignReason" value="wage" />
+        <div>
+          <strong>임금체불 · 최저임금 미달 · 근로조건 저하 (시행규칙 별표2 1호)</strong>
+          <span class="sub">이직일 전 1년 이내에 2개월 이상 발생한 경우</span>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="resignReason" value="commute" />
+        <div>
+          <strong>통근곤란 · 왕복 3시간 이상 (시행규칙 별표2 6호)</strong>
+          <span class="sub">사업장 이전·전근·거소 이전 등으로 통상 교통수단 왕복 3시간 이상</span>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="resignReason" value="harassment" />
+        <div>
+          <strong>직장 내 괴롭힘 · 성희롱 · 차별대우 (시행규칙 별표2 2·3·3의2호)</strong>
+          <span class="sub">성별·종교·장애 등 불합리한 차별이나 괴롭힘·성희롱 피해</span>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="resignReason" value="illness" />
+        <div>
+          <strong>본인 질병 · 부상 (시행규칙 별표2 9호)</strong>
+          <span class="sub">업무 수행이 곤란하고 직무 전환이나 휴직이 허용되지 않은 경우</span>
+        </div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="resignReason" value="care" />
+        <div>
+          <strong>임신·출산·육아(만 8세/초2 이하) · 가족 간호 30일 이상 (별표2 7·10호)</strong>
+          <span class="sub">휴가·휴직을 요청했으나 사업주가 허용하지 않아 이직한 경우</span>
+        </div>
+      </label>
+    </div>
+
+    <div class="checklist-group-label" style="font-size:13px;font-weight:700;color:#0f4c81;margin:14px 0 8px;">[비자발적 이직 사유 · 자진퇴사 예외와 별도]</div>
+    <div class="checklist-grid" id="involuntaryChecklist">
+      <label class="check-item">
+        <input type="checkbox" name="resignReason" value="recommended" />
+        <div>
+          <strong>권고사직 · 희망퇴직 모집 · 계약기간 만료 (비자발적 이직)</strong>
+          <span class="sub">경영상 필요·인원 감축에 따른 권고, 또는 계약갱신 거절 — 자진퇴사가 아닌 비자발적 이직에 해당합니다.</span>
+        </div>
+      </label>
+    </div>
+
+    <div class="checklist-result" id="checklistResult" aria-live="polite"></div>
+  </section>
+
+  <!-- 2. 구직급여 모의계산기 -->
+  <form class="card calc-card" id="benefitForm" onsubmit="return false;" novalidate style="margin-top: 20px;">
+    <h2 class="fieldset-title first">2. 구직급여 모의계산기</h2>
+    <p class="field-help">
+      퇴사 연도와 1일 평균임금(또는 월 세전 급여), 소정근로시간, 만 나이, 고용보험 가입기간을 넣으면 예상 1일 구직급여와 총액을 계산합니다. 본 결과는 모의계산·참고치이며 수급 확정이 아닙니다.
+    </p>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label" for="separationYear">이직(퇴사) 연도<span class="req">*</span></label>
+        <div class="input-wrap">
+          <select id="separationYear">
+            <option value="2026" selected>2026년 이직자 (최저시급 10,320원)</option>
+            <option value="2027">2027년 이직자 (최저시급 10,700원)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="dailyHours">1일 소정근로시간<span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="number" id="dailyHours" min="1" max="12" step="0.5" value="8" inputmode="decimal" />
+          <span class="unit">시간</span>
+        </div>
+        <p class="field-help">4시간 미만은 4시간, 8시간 초과는 8시간으로 보정(고용보험법 §45④).</p>
+      </div>
+    </div>
+
+    <div class="notice-box" id="yearStatusNotice"></div>
+
+    <div class="field" style="margin-top: 12px;">
+      <span class="field-label">임금 입력 방식<span class="req">*</span></span>
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="daily" id="tabDaily">1일 평균임금 직접 입력</button>
+        <button type="button" class="mode-tab" data-mode="monthly" id="tabMonthly">월 세전 급여로 간편 계산 (÷30)</button>
+      </div>
+      <div class="input-wrap">
+        <input type="text" id="wageInput" inputmode="numeric" autocomplete="off" value="112000" placeholder="예: 112000" />
+        <span class="unit" id="wageUnit">원 / 일</span>
+      </div>
+      <p class="field-help" id="wageHelp">퇴사 전 3개월 임금 총액을 그 기간 총일수로 나눈 1일 평균임금(세전)을 입력하세요.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label" for="ageInput">퇴사일 기준 만 나이<span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="number" id="ageInput" min="15" max="100" value="35" inputmode="numeric" />
+          <span class="unit">세</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="insuredPeriod">고용보험 피보험기간<span class="req">*</span></label>
+        <div class="input-wrap" style="display:flex;gap:8px;align-items:center;">
+          <select id="insuredPeriod" style="flex:1;">
+            <option value="lt1">1년 미만</option>
+            <option value="y1_3" selected>1년 이상 ~ 3년 미만</option>
+            <option value="y3_5">3년 이상 ~ 5년 미만</option>
+            <option value="y5_10">5년 이상 ~ 10년 미만</option>
+            <option value="ge10">10년 이상</option>
+          </select>
+          <input type="number" id="insuredYearsInput" min="0" max="60" step="0.1" placeholder="연수(예: 3)" aria-label="피보험기간 연수 직접 입력" style="width:110px;" />
+        </div>
+        <div class="field-help">정확한 연수(예: 1, 3, 5, 10)를 입력하면 경계 이상 구간(1년 이상·3년 이상·5년 이상·10년 이상)으로 자동 매핑됩니다.</div>
+      </div>
+    </div>
+
+    <div class="notice-banner" id="inputGuardNotice" style="display:none;background:#fef2f2;border-color:#fecaca;color:#991b1b;" aria-live="polite"></div>
+
+    <label class="check-item" style="margin-top: 8px;">
+      <input type="checkbox" id="isDisabled" />
+      <div>
+        <strong>장애인에 해당함 (고용보험법 별표 1 특례)</strong>
+        <span class="sub">만 50세 미만이라도 장애인 등록자는 만 50세 이상과 같은 소정급여일수가 적용됩니다.</span>
+      </div>
+    </label>
+
+    <div class="calc-actions">
+      <button type="submit" class="btn-primary" id="btnCalc">예상 구직급여 계산하기</button>
+      <button type="button" class="btn-secondary" id="btnReset">기본값으로 초기화</button>
+    </div>
+
+    <div class="result-panel" id="resultPanel" aria-live="polite">
+      <div class="result-main">최대 총액(소정급여일수 전부 수급 가정 · 모의계산 참고치, 수급 확정 아님)</div>
+      <div class="result-amount" id="resTotalAmount">0원</div>
+      <ul class="result-list">
+        <li><span>적용 이직연도 기준</span><span id="resYearLabel">-</span></li>
+        <li><span>1일 평균임금 × 60%</span><span id="resRawDaily">-</span></li>
+        <li><span>적용 1일 상한액 / 하한액</span><span id="resCapFloor">-</span></li>
+        <li><span>최종 1일 구직급여 (적용 규칙)</span><span id="resFinalDaily">-</span></li>
+        <li><span>소정급여일수 (연령·기간)</span><span id="resDurationDays">-</span></li>
+        <li><span>예상 월 수령 환산 (30일 기준)</span><span id="resMonthlyApprox">-</span></li>
+      </ul>
+      <p id="resReverseExplain" style="margin:10px 0 0;font-size:13px;color:#1e3a5f;display:none;"></p>
+      <p id="resApproxNotice" style="margin:8px 0 0;font-size:12.5px;color:#475569;">
+        ※ 월 세전 급여(월급÷30) 입력은 근사치이며, 실제 퇴직 전 3개월 평균임금 기준(상여금·연차수당·실제 일수 반영)과 다를 수 있습니다.<br />
+        ※ 이 계산기는 현행 법령 기준 구직급여 모의계산 전용(조기재취업수당 등 기타 급여 미포함)이며, 논의 중인 고용보험 개편안은 반영하지 않았습니다.
+      </p>
+    </div>
+
+    <div class="cross-link">
+      퇴사 전 3개월 평균임금과 예상 퇴직금이 궁금하다면 <a href="../severance-pay/">퇴직금 계산기</a>에서 1일 평균임금을 먼저 확인해 보세요.<br />
+      마지막 정산 주의 주휴수당은 <a href="../weekly-holiday-pay/">주휴수당 계산기</a>에서 함께 확인할 수 있습니다.
+    </div>
+  </form>
+
+
+  <!-- 3. 수급 일정·예상 입금일 계산기 -->
+  <section class="card calc-card" id="schedule" aria-labelledby="scheduleTitle" style="margin-top: 20px;">
+    <h2 class="fieldset-title first" id="scheduleTitle">3. 수급 일정·예상 입금일 계산기</h2>
+    <p class="field-help">
+      퇴사일과 수급자격 신청일(실업신고일)만 넣으면 대기기간 7일, 1차~전체 차수 실업인정일, 예상 입금일, 차수별 재취업활동 횟수를 한 번에 정리합니다. 위 2번에서 입력한 만 나이·고용보험 기간·장애인 여부로 소정급여일수를 자동 반영합니다.
+    </p>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label" for="retireDate">퇴사일 (이직일)<span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="date" id="retireDate" autocomplete="off" />
+        </div>
+        <p class="field-help">마지막 근무일 다음 날부터 수급자격 신청이 가능합니다.</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="applyDate">수급자격 신청일 (선택)</label>
+        <div class="input-wrap">
+          <input type="date" id="applyDate" autocomplete="off" />
+        </div>
+        <p class="field-help">비우면 퇴사일 다음 날(주말이면 다음 월요일)을 신청일로 가정합니다.</p>
+      </div>
+    </div>
+
+    <div class="notice-banner" id="scheduleGuardNotice" style="display:none;background:#fef2f2;border-color:#fecaca;color:#991b1b;" aria-live="polite"></div>
+
+    <div class="calc-actions">
+      <button type="button" class="btn-primary" id="btnSchedule">수급 일정 계산하기</button>
+      <button type="button" class="btn-secondary" id="btnScheduleReset">날짜 초기화</button>
+    </div>
+
+    <div class="result-panel" id="schedulePanel" aria-live="polite">
+      <div class="result-main">수급 일정 요약 (모의계산 참고치 · 실제 일정은 고용센터 지정에 따름)</div>
+      <div class="result-amount" id="schedSummary">퇴사일을 입력하세요</div>
+      <ul class="result-list">
+        <li><span>대기기간 (실업신고일부터 7일·미지급)</span><span id="schedWait">-</span></li>
+        <li><span>지급 시작일 (대기기간 다음 날)</span><span id="schedPayStart">-</span></li>
+        <li><span>1차 실업인정일 (신청일 + 14일)</span><span id="schedFirst">-</span></li>
+        <li><span>소정급여일수 · 총 차수</span><span id="schedDaysRounds">-</span></li>
+      </ul>
+      <div class="data-table-wrap" id="scheduleTableWrap"></div>
+      <div class="notice-box" id="scheduleNotice" style="display:none;"></div>
+      <p style="margin:10px 0 0;font-size:13px;color:#334155;">
+        내 실제 실업인정일·지급내역은 <a href="https://www.work24.go.kr" target="_blank" rel="noopener noreferrer">고용24(work24.go.kr)</a> 로그인 → 실업급여 → 실업인정(실업인정 인터넷 신청·온라인 취업드림수첩 조회)에서 확인할 수 있습니다. 1차·4차 등 출석 지정 차수는 고용센터 방문 대상입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 입력·결과 버튼과 48px 이상 분리된 광고 안전 구역 -->
+  <div class="ad-safe-zone" aria-hidden="true"></div>
+
+  <!-- 4. 기준 설명 및 소정급여일수 표 -->
+  <section class="section" id="guide">
+    <h2><span class="n">4</span>구직급여 계산 기준과 소정급여일수</h2>
+    <p>구직급여 일액은 <strong>퇴직 전 3개월 1일 평균임금의 60%</strong>를 기본으로 하되, 법령이 정한 상한액과 하한액 범위 안에서 결정됩니다(고용보험법 제46조). 소정근로시간이 4시간 미만이면 4시간, 8시간 초과이면 8시간으로 보정해 하한액을 산정합니다(고용보험법 제45조 제4항).</p>
+    <p>특히 최저임금 인상으로 <strong>하한액이 상한액보다 높아지는 경우에는 고용보험법 제46조 제2항에 따라 하한액이 우선 적용</strong>됩니다. 2027년 이직자의 경우 현행 시행령 상한액(68,100원)보다 8시간 하한액(68,480원)이 높아 하한액 68,480원이 우선 적용되며, 입법예고 중인 상한액 개정안(약 70,568원)은 공포 전이므로 계산에 반영하지 않습니다.</p>
+
+    <p><strong>실업인정 일정:</strong> 실업신고일부터 7일간은 대기기간으로 구직급여를 지급하지 않으며(고용보험법 제49조), 1차 실업인정일은 실업신고일부터 14일이 되는 날, 2·3차는 직전 실업인정일 다음 날부터 28일이 되는 날, 4차 이후는 7~28일 범위에서 담당자가 지정합니다(고용노동부 예규 제249호 제12조). 구직급여는 통상 실업인정일 다음 날 지정 계좌로 입금됩니다.</p>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>연령 및 장애인 여부</th>
+            <th>1년 미만</th>
+            <th>1~3년</th>
+            <th>3~5년</th>
+            <th>5~10년</th>
+            <th>10년 이상</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>만 50세 미만</th>
+            <td>120일</td>
+            <td>150일</td>
+            <td>180일</td>
+            <td>210일</td>
+            <td>240일</td>
+          </tr>
+          <tr>
+            <th>만 50세 이상 및 장애인</th>
+            <td>120일</td>
+            <td>180일</td>
+            <td>210일</td>
+            <td>240일</td>
+            <td>270일</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. 자주 묻는 질문 -->
+  <section class="section" id="faq">
+    <h2><span class="n">5</span>자주 묻는 질문</h2>
+    <details>
+      <summary>자진퇴사도 실업급여를 받을 수 있나요?</summary>
+      <div class="answer">
+        <p>원칙적으로 비자발적 이직이 대상이지만, 고용보험법 시행규칙 [별표 2]의 정당한 이직 사유(임금체불, 왕복 3시간 이상 통근곤란, 직장 내 괴롭힘·성희롱, 본인 질병·부상, 임신·출산·육아·가족 간호, 권고사직·계약만료 등)에 해당하고 객관적 증빙을 갖추면 수급 가능성이 있습니다. 최종 수급 여부는 관할 고용센터(1350)에서 판정합니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>실업인정일과 예상 입금일은 어떻게 계산되나요?</summary>
+      <div class="answer">
+        <p>실업신고일(수급자격 신청일)부터 7일간은 대기기간이고, 1차 실업인정일은 신청일부터 14일이 되는 날입니다. 2차·3차는 직전 실업인정일 다음 날부터 28일이 되는 날이고, 4차 이후는 7~28일 범위에서 고용센터 담당자가 지정합니다. 구직급여는 통상 실업인정일 다음 날(처리 사정에 따라 1~3영업일 내) 지정 계좌로 입금되며, 실제 일정은 수급자격증과 고용센터 안내에 따릅니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>2027년 상한액 개정안(약 70,568원)은 왜 계산에 바로 안 들어가나요?</summary>
+      <div class="answer">
+        <p>고용노동부 공고 제2026-446호 개정안은 현재 입법예고 단계이며 공포 전입니다. 실제 공포·시행 전까지는 현행 시행령 제68조의 상한액(68,100원)이 기준이므로, 계산기에서는 2027년 8시간 기준 하한액 68,480원이 우선 적용되도록 구현했고 공포 시 상수를 갱신합니다.</p>
+      </div>
+    </details>
+    <details>
+      <summary>입력한 급여나 체크리스트 선택 내용은 저장되나요?</summary>
+      <div class="answer">
+        <p>입력값과 계산 결과는 브라우저에서만 처리되며 외부로 전송되지 않습니다. 다만 방문 통계(GA4)는 수집됩니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 6. 법적 근거 및 출처 -->
+  <section class="section" id="law">
+    <h2><span class="n">6</span>공식 기준 및 출처</h2>
+    <ul class="law-list">
+      <li><strong>고용보험법 제46조 (구직급여일액)</strong> — 기초일액의 60% 산정 및 하한액 우선 적용(<a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&joNo=004600&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&mode=10" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>)</li>
+      <li><strong>고용보험법 시행령 제68조 (기초일액 상한)</strong> — 기초일액 상한 113,500원, 60% 기준 1일 상한액 68,100원(<a href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&gubun=admRul&joNo=006800000&lsId=41988&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=10" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>)</li>
+      <li><strong>고용보험법 [별표 1] · 시행규칙 [별표 2]</strong> — 소정급여일수 및 정당한 이직 사유 기준</li>
+      <li><strong>최저임금 고시</strong> — 2026년 10,320원(고용노동부고시 제2025-47호, 2025-08-05), 2027년 10,700원(고용노동부고시 제2026-60호, 2026-08-05 확정 · <a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener noreferrer">최저임금위원회 공지</a>)</li>
+      <li><strong>2027년 상한액 개정안 참고</strong> — 고용노동부 공고 제2026-446호(입법예고 단계·공포 전, <a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=2000000331346&lawSeq=88794&lawType=TYPE5" target="_blank" rel="noopener noreferrer">법제처 입법예고</a>)</li>
+      <li><strong>고용보험법 제44조(실업의 인정) · 제49조(대기기간 7일) · 제50조(소정급여일수) · 제56조(지급일)</strong> — 실업인정과 대기기간, 지급 기준</li>
+      <li><strong>고용노동부 예규 제249호 「실업인정 및 재취업지원규정」 제12조(2026-09-01 시행)</strong> — 1차 실업인정일은 실업신고일부터 14일이 되는 날, 2·3차는 직전 실업인정일 다음 날부터 28일이 되는 날, 4차 이후는 7~28일 범위에서 담당자 지정(<a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000284126" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>)</li>
+    </ul>
+    <div class="disclaimer" id="bottomPrivacyNotice">
+      <strong>모의계산 및 개인정보 안내</strong><br />
+      본 계산기는 현행 법령 기준 구직급여 모의계산 전용(조기재취업수당 등 기타 급여 미포함)이며, 논의 중인 고용보험 개편안은 반영하지 않았습니다. 수급 확정이 아니므로 실제 수급 자격과 지급액은 관할 고용센터(1350) 심사 결과에 따라 달라질 수 있습니다.<br />
+      <strong>입력값과 계산 결과는 브라우저에서만 처리되며 외부로 전송되지 않습니다. 다만 방문 통계(GA4)는 수집됩니다.</strong>
+    </div>
+    <p class="updated">기준일: 2026-12-20 · 고용보험법·시행령·고용노동부 고시·예규 제249호 기준</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap inner">
+    <p>© 2026 실무 계산기 · 고용보험법 제44조·제46조·제49조·시행령 제68조·예규 제249호 기준</p>
+    <nav>
+      <a href="../">계산기 모음</a>
+      <a href="../severance-pay/">퇴직금 계산기</a>
+      <a href="../weekly-holiday-pay/">주휴수당 계산기</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const BENEFIT_CONSTANTS = {
+  asOfDate: "2026-12-20",
+  sources: {
+    employmentInsuranceAct46: "https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&joNo=004600&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&mode=10",
+    decree68: "https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&gubun=admRul&joNo=006800000&lsId=41988&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=10",
+    durationTable1: "https://www.law.go.kr/LSW/flDownload.do?flSeq=162395969",
+    resignRuleTable2: "https://www.law.go.kr/LSW/flDownload.do?flSeq=169428271",
+    minWage2027Notice: "https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774",
+    draftCapNotice2026_446: "https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=2000000331346&lawSeq=88794&lawType=TYPE5",
+    recognitionRule249: "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000284126",
+    work24: "https://www.work24.go.kr"
+  },
+  years: {
+    "2026": {
+      label: "2026년 이직자",
+      minWageHourly: 10320,
+      minWageNotice: "고용노동부고시 제2025-47호(2025-08-05)",
+      dailyUpper: 68100,
+      lowerRatio: 0.8,
+      upperStatus: "확정(2026-01-01 시행)"
+    },
+    "2027": {
+      label: "2027년 이직자",
+      minWageHourly: 10700,
+      minWageNotice: "고용노동부고시 제2026-60호(2026-08-05 확정)",
+      dailyUpper: 68100,
+      lowerRatio: 0.8,
+      upperStatus: "현행 시행령 기준(개정안 약 70,568원은 입법예고 단계·공포 전, 공포 시 갱신)",
+      draftUpperReference: {
+        amount: 70568,
+        status: "입법예고 단계·공포 전(고용노동부 공고 제2026-446호, 계산 미적용 참고용)"
+      }
+    }
+  },
+  calcDailyBenefit(avgDailyWage, dailyHours, separationYear) {
+    const yearKey = this.years[String(separationYear)] ? String(separationYear) : "2026";
+    const cfg = this.years[yearKey];
+    const safeHours = Number.isFinite(Number(dailyHours)) && Number(dailyHours) > 0 ? Number(dailyHours) : 8;
+    const safeWage = Number.isFinite(Number(avgDailyWage)) && Number(avgDailyWage) > 0 ? Number(avgDailyWage) : 0;
+    const effectiveHours = Math.min(8, Math.max(4, safeHours));
+    const dailyLower = Math.round(cfg.minWageHourly * effectiveHours * cfg.lowerRatio);
+    const rawDaily = Math.round(safeWage * 0.6);
+    const capped = Math.min(rawDaily, cfg.dailyUpper);
+    const finalDaily = safeWage > 0 ? Math.max(capped, dailyLower) : 0;
+    return {
+      yearKey,
+      rawDaily,
+      dailyUpper: cfg.dailyUpper,
+      dailyLower,
+      finalDaily,
+      effectiveHours,
+      appliedRule: safeWage <= 0 ? "입력값 확인 필요" : (finalDaily === dailyLower ? "하한액 적용" : (finalDaily === cfg.dailyUpper ? "상한액 적용" : "평균임금 60%"))
+    };
+  },
+  resolvePeriodKey(years) {
+    const y = Number(years);
+    if (!Number.isFinite(y) || y < 0) return "lt1";
+    if (y < 1) return "lt1";
+    if (y < 3) return "y1_3";
+    if (y < 5) return "y3_5";
+    if (y < 10) return "y5_10";
+    return "ge10";
+  },
+  durationDays: {
+    under50: { lt1: 120, y1_3: 150, y3_5: 180, y5_10: 210, ge10: 240 },
+    over50OrDisabled: { lt1: 120, y1_3: 180, y3_5: 210, y5_10: 240, ge10: 270 }
+  }
+};
+
+const RESIGN_EVIDENCE = {
+  wage: {
+    title: "임금체불 · 최저임금 미달 · 근로조건 저하",
+    docs: "근로계약서, 급여명세서, 통장 입금내역, 체불확인원·진정서 등"
+  },
+  commute: {
+    title: "통근곤란(왕복 3시간 이상)",
+    docs: "인사발령통지서·사업장 이전 공고, 주민등록등본(거소 이전 시), 네이버/카카오 대중교통 경로·소요시간 캡처"
+  },
+  harassment: {
+    title: "직장 내 괴롭힘 · 성희롱 · 차별대우",
+    docs: "회사 신고 접수 기록, 녹취·메신저·이메일 내역, 노동청 진정·조사 결과서 등"
+  },
+  illness: {
+    title: "본인 질병 · 부상",
+    docs: "의사 진단서·소견서(치료기간·근무불가 명시), 사업주 의견서(전환·휴직 불가 확인), 진료기록"
+  },
+  care: {
+    title: "임신·출산·육아 · 가족 간호(30일 이상)",
+    docs: "가족관계증명서·진단서(간호 시), 휴직 신청·불허 확인서"
+  },
+  recommended: {
+    title: "권고사직 · 희망퇴직 모집 · 계약기간 만료",
+    docs: "권고사직서·해고통지서·이직확인서(이직사유 코드), 근로계약서(기간만료)"
+  }
+};
+
+let wageMode = "daily";
+let lastBenefitState = null;
+
+function fmtWon(n) {
+  return Number(n).toLocaleString("ko-KR") + "원";
+}
+
+function updateChecklist() {
+  const checked = Array.from(document.querySelectorAll('input[name="resignReason"]:checked')).map((el) => el.value);
+  const box = document.getElementById("checklistResult");
+  if (checked.length === 0) {
+    box.innerHTML =
+      "<strong>수급 가능성 안내 (참고용)</strong><br />" +
+      "선택하신 항목만으로는 예외 사유 확인이 어렵습니다. 다만 개별 사정(별표 2 제13호 등)에 따라 달라질 수 있으므로 고용센터(1350) 상담을 권장합니다.";
+    return;
+  }
+  const involuntary = checked.filter((k) => k === "recommended");
+  const voluntary = checked.filter((k) => k !== "recommended");
+  const itemsHtml = checked
+    .map((key) => {
+      const item = RESIGN_EVIDENCE[key];
+      const tag = key === "recommended" ? "[비자발적 이직]" : "[자진퇴사 예외]";
+      return `<li><strong>${tag} ${item.title}</strong> — 준비 증빙: ${item.docs}</li>`;
+    })
+    .join("");
+  const summaryPrefix = involuntary.length > 0 && voluntary.length === 0
+    ? `선택하신 사유는 자진퇴사가 아닌 <strong>비자발적 이직</strong> 사유에 해당합니다.`
+    : `선택하신 ${checked.length}개 사유(비자발적 이직 ${involuntary.length}건 · 자진퇴사 예외 ${voluntary.length}건)에 대한 안내입니다.`;
+  box.innerHTML =
+    `<strong>수급 가능성 안내 · 관할 고용센터(1350) 최종 판정</strong>` +
+    `<p style="margin:6px 0 0;">${summaryPrefix} 실제 수급 여부는 피보험단위기간 180일 충족 및 아래 객관적 증빙 심사를 거쳐 고용센터에서 최종 판정합니다.</p>` +
+    `<ul>${itemsHtml}</ul>`;
+}
+
+function updateYearNotice() {
+  const rawYear = document.getElementById("separationYear").value;
+  const year = BENEFIT_CONSTANTS.years[rawYear] ? rawYear : "2026";
+  const cfg = BENEFIT_CONSTANTS.years[year];
+  const box = document.getElementById("yearStatusNotice");
+  if (year === "2027") {
+    box.innerHTML =
+      `<strong>${cfg.label} 안내 (기준일: ${BENEFIT_CONSTANTS.asOfDate}):</strong> ${cfg.minWageNotice} · ${cfg.upperStatus} — 개정안 약 70,568원은 <strong>계산 미적용·참고용</strong>입니다. ` +
+      `8시간 기준 하한액(68,480원)이 현행 상한액(68,100원)보다 높아 <strong>하한액 우선 적용(고용보험법 §46②)</strong>으로 계산합니다.`;
+  } else {
+    box.innerHTML =
+      `<strong>${cfg.label} 안내 (기준일: ${BENEFIT_CONSTANTS.asOfDate}):</strong> ${cfg.minWageNotice} · 상한액 ${fmtWon(cfg.dailyUpper)} (${cfg.upperStatus}).`;
+  }
+}
+
+function calculateAndRender() {
+  const rawYear = document.getElementById("separationYear").value;
+  const guardWarnings = [];
+  if (!BENEFIT_CONSTANTS.years[rawYear]) {
+    guardWarnings.push("지원하지 않는 이직연도가 선택되어 2026년 기준으로 안전 처리했습니다.");
+  }
+  const year = BENEFIT_CONSTANTS.years[rawYear] ? rawYear : "2026";
+  const cfg = BENEFIT_CONSTANTS.years[year];
+
+  const rawHoursStr = document.getElementById("dailyHours").value;
+  const parsedHours = parseFloat(rawHoursStr);
+  if (rawHoursStr === "" || !Number.isFinite(parsedHours) || parsedHours <= 0) {
+    guardWarnings.push("1일 소정근로시간은 0보다 큰 숫자로 입력해 주세요(미입력·0·음수 시 계산에서 제외하거나 8시간 기준 보정).");
+  }
+
+  const rawWageStr = String(document.getElementById("wageInput").value || "").replace(/[^0-9.-]/g, "");
+  const parsedWage = parseFloat(rawWageStr);
+  if (rawWageStr === "" || !Number.isFinite(parsedWage) || parsedWage <= 0) {
+    guardWarnings.push("임금(1일 평균임금 또는 월 급여)은 0보다 큰 금액을 입력해 주세요.");
+  }
+  const cleanWage = Number.isFinite(parsedWage) && parsedWage > 0 ? parsedWage : 0;
+  const avgDailyWage = wageMode === "monthly" ? cleanWage / 30 : cleanWage;
+
+  const rawAgeStr = document.getElementById("ageInput").value;
+  const parsedAge = parseInt(rawAgeStr, 10);
+  if (rawAgeStr === "" || !Number.isFinite(parsedAge) || parsedAge < 0) {
+    guardWarnings.push("만 나이는 0 이상의 정수로 입력해 주세요.");
+  }
+  const age = Number.isFinite(parsedAge) && parsedAge >= 0 ? parsedAge : 0;
+
+  const yearsDirectVal = document.getElementById("insuredYearsInput").value;
+  if (yearsDirectVal !== "" && Number.isFinite(parseFloat(yearsDirectVal)) && parseFloat(yearsDirectVal) >= 0) {
+    document.getElementById("insuredPeriod").value = BENEFIT_CONSTANTS.resolvePeriodKey(parseFloat(yearsDirectVal));
+  }
+  const periodKey = document.getElementById("insuredPeriod").value;
+  const isDisabled = document.getElementById("isDisabled").checked;
+
+  const guardBox = document.getElementById("inputGuardNotice");
+  if (guardWarnings.length > 0) {
+    guardBox.style.display = "block";
+    guardBox.textContent = "입력 확인: " + guardWarnings.join(" ");
+  } else {
+    guardBox.style.display = "none";
+    guardBox.textContent = "";
+  }
+
+  const daily = BENEFIT_CONSTANTS.calcDailyBenefit(avgDailyWage, parsedHours, year);
+  const groupKey = age >= 50 || isDisabled ? "over50OrDisabled" : "under50";
+  const days = BENEFIT_CONSTANTS.durationDays[groupKey][periodKey];
+  const totalAmount = daily.finalDaily * days;
+  lastBenefitState = { daily, days, totalAmount, groupKey, periodKey, year, cfg };
+
+  document.getElementById("resTotalAmount").textContent = fmtWon(totalAmount);
+  document.getElementById("resYearLabel").textContent = `${cfg.label} (소정 ${daily.effectiveHours}시간 보정)`;
+  document.getElementById("resRawDaily").textContent = fmtWon(daily.rawDaily);
+  document.getElementById("resCapFloor").textContent = `${fmtWon(daily.dailyUpper)} / ${fmtWon(daily.dailyLower)}`;
+  document.getElementById("resFinalDaily").textContent = `${fmtWon(daily.finalDaily)} (${daily.appliedRule})`;
+  document.getElementById("resDurationDays").textContent = `${days}일 (${groupKey === "over50OrDisabled" ? "만 50세 이상·장애인 기준" : "만 50세 미만 기준"})`;
+  document.getElementById("resMonthlyApprox").textContent = fmtWon(daily.finalDaily * 30);
+
+  const reverseBox = document.getElementById("resReverseExplain");
+  if (daily.dailyLower > daily.dailyUpper) {
+    reverseBox.style.display = "block";
+    reverseBox.textContent = `※ 하한액(${fmtWon(daily.dailyLower)})이 현행 상한액(${fmtWon(daily.dailyUpper)})보다 높아 고용보험법 제46조 제2항에 따라 하한액이 우선 적용됩니다.`;
+  } else {
+    reverseBox.style.display = "none";
+    reverseBox.textContent = "";
+  }
+
+  renderSchedule();
+}
+
+/* ── 수급 일정·예상 입금일 계산 (고용보험법 §44·§49·§50, 고용노동부 예규 제249호 §12) ── */
+const SCHEDULE_CONSTANTS = {
+  waitingDays: 7,
+  firstRecognitionOffsetDays: 14,
+  regularIntervalDays: 28,
+  dowNames: ["일", "월", "화", "수", "목", "금", "토"]
+};
+
+function parseYmd(str) {
+  if (typeof str !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+  const parts = str.split("-").map(Number);
+  const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  if (dt.getUTCFullYear() !== parts[0] || dt.getUTCMonth() !== parts[1] - 1 || dt.getUTCDate() !== parts[2]) return null;
+  return dt;
+}
+
+function addDaysUtc(dt, n) {
+  return new Date(dt.getTime() + n * 86400000);
+}
+
+function diffDaysUtc(a, b) {
+  return Math.round((b.getTime() - a.getTime()) / 86400000);
+}
+
+function ymdStr(dt) {
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+}
+
+function ymdWithDow(dt) {
+  return `${ymdStr(dt)} (${SCHEDULE_CONSTANTS.dowNames[dt.getUTCDay()]})`;
+}
+
+function shiftWeekendToWeekday(dt) {
+  const dow = dt.getUTCDay();
+  if (dow === 6) return { date: addDaysUtc(dt, 2), shifted: true, from: dt };
+  if (dow === 0) return { date: addDaysUtc(dt, 1), shifted: true, from: dt };
+  return { date: dt, shifted: false, from: dt };
+}
+
+function nextBusinessDay(dt) {
+  let n = addDaysUtc(dt, 1);
+  while (n.getUTCDay() === 0 || n.getUTCDay() === 6) n = addDaysUtc(n, 1);
+  return n;
+}
+
+function getActivityGuide(round) {
+  if (round === 1) return "수급자격 안내 교육 이수(집체/온라인) · 출석 원칙(센터에 따라 온라인)";
+  if (round < 4) return "4주 1회 이상 (구직활동 또는 구직 외 활동)";
+  if (round === 4) return "4주 1회 이상 (구직활동 또는 구직 외 활동) · 4차 출석 원칙";
+  return "4주 2회 이상 (1회 이상 구직활동 필수)";
+}
+
+function buildBenefitSchedule(retireStr, applyStr, durationDays) {
+  const retire = parseYmd(retireStr);
+  if (!retire) return { ok: false, reason: "퇴사일을 입력해 주세요." };
+  let apply = null;
+  let applyAssumed = false;
+  let applyShifted = false;
+  if (applyStr) {
+    apply = parseYmd(applyStr);
+    if (!apply) return { ok: false, reason: "신청일 형식을 확인해 주세요." };
+  } else {
+    apply = addDaysUtc(retire, 1);
+    applyAssumed = true;
+    const adjusted = shiftWeekendToWeekday(apply);
+    if (adjusted.shifted) {
+      apply = adjusted.date;
+      applyShifted = true;
+    }
+  }
+  if (apply < addDaysUtc(retire, 1)) {
+    return { ok: false, reason: "수급자격 신청일은 퇴사일 다음 날 이후여야 합니다." };
+  }
+  const days = Number(durationDays);
+  if (!Number.isFinite(days) || days <= 0) {
+    return { ok: false, reason: "소정급여일수를 확인할 수 없습니다. 위 2번의 나이·고용보험 기간을 확인해 주세요." };
+  }
+  const waitStart = apply;
+  const waitEnd = addDaysUtc(apply, SCHEDULE_CONSTANTS.waitingDays - 1);
+  const payStart = addDaysUtc(apply, SCHEDULE_CONSTANTS.waitingDays);
+  const rounds = [];
+  let prevDate = null;
+  let cumulative = 0;
+  let round = 1;
+  while (cumulative < days && round <= 40) {
+    const nominal = round === 1
+      ? addDaysUtc(apply, SCHEDULE_CONSTANTS.firstRecognitionOffsetDays)
+      : addDaysUtc(prevDate, SCHEDULE_CONSTANTS.regularIntervalDays);
+    const adjusted = shiftWeekendToWeekday(nominal);
+    const date = adjusted.date;
+    const periodStart = round === 1 ? payStart : addDaysUtc(prevDate, 1);
+    const eligibleDays = diffDaysUtc(periodStart, date) + 1;
+    if (eligibleDays <= 0) break;
+    const remaining = days - cumulative;
+    const grantedDays = Math.min(eligibleDays, remaining);
+    cumulative += grantedDays;
+    rounds.push({
+      round,
+      nominalDate: nominal,
+      date,
+      adjusted: adjusted.shifted,
+      adjustedFrom: adjusted.from,
+      periodStart,
+      periodEnd: date,
+      eligibleDays,
+      grantedDays,
+      cumulativeDays: cumulative,
+      depositDate: nextBusinessDay(date),
+      finalRound: cumulative >= days
+    });
+    prevDate = date;
+    round += 1;
+  }
+  return {
+    ok: true,
+    retireDate: retire,
+    applyDate: apply,
+    applyAssumed,
+    applyShifted,
+    waitStart,
+    waitEnd,
+    payStart,
+    durationDays: days,
+    rounds
+  };
+}
+
+function renderSchedule() {
+  const retireEl = document.getElementById("retireDate");
+  const applyEl = document.getElementById("applyDate");
+  const guardBox = document.getElementById("scheduleGuardNotice");
+  const summaryEl = document.getElementById("schedSummary");
+  const tableWrap = document.getElementById("scheduleTableWrap");
+  const noticeBox = document.getElementById("scheduleNotice");
+  const resetIds = ["schedWait", "schedPayStart", "schedFirst", "schedDaysRounds"];
+  const clearAll = (msg) => {
+    summaryEl.textContent = msg;
+    resetIds.forEach((id) => { document.getElementById(id).textContent = "-"; });
+    tableWrap.innerHTML = "";
+    noticeBox.style.display = "none";
+    noticeBox.innerHTML = "";
+  };
+  const retireStr = retireEl.value || "";
+  const applyStr = applyEl.value || "";
+  if (!retireStr) {
+    clearAll("퇴사일을 입력하세요");
+    guardBox.style.display = "none";
+    guardBox.textContent = "";
+    return;
+  }
+  const days = lastBenefitState ? lastBenefitState.days : 0;
+  const sched = buildBenefitSchedule(retireStr, applyStr, days);
+  if (!sched.ok) {
+    clearAll("날짜를 확인해 주세요");
+    guardBox.style.display = "block";
+    guardBox.textContent = "일정 계산 확인: " + sched.reason;
+    return;
+  }
+  applyEl.min = ymdStr(addDaysUtc(sched.retireDate, 1));
+  const warnings = [];
+  if (sched.applyAssumed) {
+    warnings.push("신청일을 비워 두어 퇴사일 다음 날" + (sched.applyShifted ? "(주말이라 다음 월요일)" : "") + "을 신청일로 가정했습니다.");
+  }
+  if (diffDaysUtc(addDaysUtc(sched.retireDate, 365), sched.applyDate) > 0) {
+    warnings.push("이직일 다음 날부터 12개월(수급기간)이 지난 신청일입니다. 실제 지급 여부는 고용센터에 확인하세요.");
+  }
+  if (warnings.length > 0) {
+    guardBox.style.display = "block";
+    guardBox.textContent = "가정·확인: " + warnings.join(" ");
+  } else {
+    guardBox.style.display = "none";
+    guardBox.textContent = "";
+  }
+
+  const first = sched.rounds[0];
+  const finalDaily = lastBenefitState ? lastBenefitState.daily.finalDaily : 0;
+  summaryEl.textContent = `총 ${sched.rounds.length}회차 · 1차 ${ymdWithDow(first.date)}`;
+  document.getElementById("schedWait").textContent = `${ymdWithDow(sched.waitStart)} ~ ${ymdWithDow(sched.waitEnd)} (7일)`;
+  document.getElementById("schedPayStart").textContent = ymdWithDow(sched.payStart);
+  document.getElementById("schedFirst").textContent = `${ymdWithDow(first.date)}${first.adjusted ? " (주말 조정)" : ""}`;
+  document.getElementById("schedDaysRounds").textContent = `${sched.durationDays}일 · 총 ${sched.rounds.length}회차 · 1차 예상 지급 ${fmtWon(finalDaily * first.grantedDays)}`;
+
+  const rowsHtml = sched.rounds.map((r) => {
+    const shiftNote = r.adjusted
+      ? `<span class="sched-shift">기준 ${ymdWithDow(r.nominalDate)} → 주말 조정</span>`
+      : "";
+    const dayCell = r.grantedDays < r.eligibleDays
+      ? `${r.grantedDays}일<span class="sched-shift">소정급여일수 소진 · 잔여 ${r.grantedDays}일</span>`
+      : `${r.grantedDays}일`;
+    const amount = fmtWon(finalDaily * r.grantedDays);
+    return `<tr>
+              <td><strong>${r.round}차</strong></td>
+              <td>${ymdWithDow(r.date)}${shiftNote}</td>
+              <td class="num">${ymdStr(r.periodStart)} ~ ${ymdStr(r.periodEnd)}</td>
+              <td class="num">${dayCell}</td>
+              <td class="num">${ymdWithDow(r.depositDate)}</td>
+              <td style="text-align:left;">${getActivityGuide(r.round)}</td>
+              <td class="num">${amount}</td>
+            </tr>`;
+  }).join("");
+  tableWrap.innerHTML = `<table class="data-table schedule-table">
+          <thead>
+            <tr>
+              <th>회차</th>
+              <th>실업인정일</th>
+              <th>인정대상기간</th>
+              <th>인정일수(예상)</th>
+              <th>예상 입금일<br />(다음 영업일)</th>
+              <th>재취업활동(일반 수급자)</th>
+              <th>예상 지급액(참고)</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>`;
+
+  noticeBox.style.display = "block";
+  noticeBox.innerHTML =
+    `<strong>일정 해석·단서</strong><ul class="schedule-note-list">` +
+    `<li>1차 실업인정일은 실업신고일(수급자격 신청일)부터 14일이 되는 날, 2·3차는 직전 실업인정일 다음 날부터 28일이 되는 날입니다(고용노동부 예규 「실업인정 및 재취업지원규정」 제12조). 4차 이후는 7~28일 범위에서 담당자가 지정하므로, 이 표는 4차 이후도 4주(28일) 간격으로 가정한 참고치입니다.</li>` +
+    `<li>주말(토·일)에 걸린 실업인정일은 다음 평일로 조정한 날짜를 표시했습니다. 공휴일·임시공휴일·고용센터 사정에 따라 실제 실업인정일은 달라질 수 있으니 수급자격증과 고용센터 안내를 우선하세요.</li>` +
+    `<li>예상 입금일은 실업인정일 다음 영업일 기준입니다. 고용24 안내상 통상 실업인정일 다음 날 지정 계좌로 입금되며, 처리 사정에 따라 1~3영업일 걸릴 수 있습니다.</li>` +
+    `<li>1차에는 대기기간 7일을 뺀 일수(영업일 기준 8일분)가 지급되고, 마지막 회차는 남은 소정급여일수만큼 지급됩니다. 인정대상기간 중 취업·소득이 있는 날은 지급 대상에서 빠집니다.</li>` +
+    `<li><strong>재취업활동 횟수(일반 수급자 기준):</strong> 1차 수급자격 안내 교육(집체/온라인), 2~4차 4주 1회 이상(구직활동 또는 구직 외 활동), 5차 이후 4주 2회 이상(그중 1회 이상 구직활동 필수)입니다.</li>` +
+    `<li><strong>예외:</strong> 반복수급자(5년 이내 3회 이상 수급)는 2차부터 구직활동만 인정되고 4차부터 4주 2회·전 회차 출석, 장기수급자는 5~7차 4주 2회·8차부터 1주 1회 구직활동, 만 60세 이상·장애인은 2차부터 4주 1회로 완화되는 등 유형별 기준이 다릅니다. 정확한 횟수·출석 방식은 수급자격증과 고용센터(1350) 안내를 따르세요.</li>` +
+    `</ul>`;
+}
+
+document.querySelectorAll('input[name="resignReason"]').forEach((el) => {
+  el.addEventListener("change", updateChecklist);
+});
+
+document.getElementById("tabDaily").addEventListener("click", () => {
+  wageMode = "daily";
+  document.getElementById("tabDaily").classList.add("active");
+  document.getElementById("tabMonthly").classList.remove("active");
+  document.getElementById("wageUnit").textContent = "원 / 일";
+  document.getElementById("wageHelp").textContent = "퇴사 전 3개월 임금 총액을 그 기간 총일수로 나눈 1일 평균임금(세전)을 입력하세요.";
+  calculateAndRender();
+});
+
+document.getElementById("tabMonthly").addEventListener("click", () => {
+  wageMode = "monthly";
+  document.getElementById("tabMonthly").classList.add("active");
+  document.getElementById("tabDaily").classList.remove("active");
+  document.getElementById("wageUnit").textContent = "원 / 월";
+  document.getElementById("wageHelp").textContent = "월 세전 급여를 입력하면 30으로 나누어 1일 평균임금으로 모의계산합니다.";
+  calculateAndRender();
+});
+
+document.getElementById("separationYear").addEventListener("change", () => {
+  updateYearNotice();
+  calculateAndRender();
+});
+
+["dailyHours", "wageInput", "ageInput", "insuredPeriod", "insuredYearsInput", "isDisabled"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", calculateAndRender);
+  document.getElementById(id).addEventListener("change", calculateAndRender);
+});
+
+document.getElementById("insuredPeriod").addEventListener("change", () => {
+  document.getElementById("insuredYearsInput").value = "";
+  calculateAndRender();
+});
+
+document.getElementById("benefitForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  calculateAndRender();
+});
+
+document.getElementById("retireDate").addEventListener("change", () => {
+  const d = parseYmd(document.getElementById("retireDate").value);
+  if (d) {
+    const y = String(d.getUTCFullYear());
+    const yearSelect = document.getElementById("separationYear");
+    if (BENEFIT_CONSTANTS.years[y] && yearSelect.value !== y) {
+      yearSelect.value = y;
+      updateYearNotice();
+    }
+  }
+  calculateAndRender();
+});
+document.getElementById("retireDate").addEventListener("input", renderSchedule);
+document.getElementById("applyDate").addEventListener("input", renderSchedule);
+document.getElementById("applyDate").addEventListener("change", renderSchedule);
+document.getElementById("btnSchedule").addEventListener("click", renderSchedule);
+document.getElementById("btnScheduleReset").addEventListener("click", () => {
+  document.getElementById("retireDate").value = "";
+  document.getElementById("applyDate").value = "";
+  renderSchedule();
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  document.getElementById("separationYear").value = "2026";
+  document.getElementById("dailyHours").value = "8";
+  document.getElementById("wageInput").value = "112000";
+  document.getElementById("ageInput").value = "35";
+  document.getElementById("insuredPeriod").value = "y1_3";
+  document.getElementById("insuredYearsInput").value = "";
+  document.getElementById("isDisabled").checked = false;
+  document.getElementById("tabDaily").click();
+  updateYearNotice();
+  calculateAndRender();
+});
+
+updateChecklist();
+updateYearNotice();
+calculateAndRender();
+</script>
+</body>
+</html>

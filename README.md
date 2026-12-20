@@ -5,6 +5,7 @@
 - 라이브: https://calc.5minutes-info.com/
 - 퇴직금 계산기(2호기): https://calc.5minutes-info.com/severance-pay/
 - 주휴수당 계산기(1호기): https://calc.5minutes-info.com/weekly-holiday-pay/
+- 실업급여 계산기(3호기): https://calc.5minutes-info.com/unemployment-benefit/
 
 ## 2호기 — 퇴직금 계산기 (`severance-pay/`)
 
@@ -62,12 +63,27 @@
 - 근로기준법 시행령 제30조(휴일 — 1주 동안의 소정근로일을 개근한 자에게 유급휴일)
 - 근로기준법 시행령 제9조 제1항 [별표 2](단시간근로자 1일 소정근로시간 수 = 4주 동안의 소정근로시간 ÷ 그 기간의 통상근로자 총 소정근로일 수, 제2호 나목)
 
+## 3호기 — 실업급여 계산기 (`unemployment-benefit/`)
+
+- 자진퇴사 예외 사유 30초 체크리스트(시행규칙 별표 2) + 사유별 증빙 안내
+- 구직급여 모의계산: 2026·2027년 이직자 상·하한액(2027년은 하한 68,480원 > 현행 상한 68,100원으로 하한 우선),
+  소정근로시간 4~8시간 보정, 만 50세 이상·장애인 및 피보험기간별 소정급여일수(120~270일)
+- **수급 일정·예상 입금일 계산(추가 기능)**: 퇴사일·수급자격 신청일(미입력 시 퇴사일 다음 날, 주말이면 다음 월요일)만 넣으면
+  - 대기기간 7일(실업신고일부터, 고용보험법 제49조)과 지급 시작일
+  - 1차 실업인정일 = 신청일 + 14일, 2·3차 = 직전 실업인정일 + 28일, 4차 이후 = 28일 간격 가정(예규 제249호 제12조, 실제 4차 이후는 7~28일 담당자 지정)
+  - 주말(토·일) 인정일은 다음 평일로 조정해 표시, 실제 인정일은 고용센터 지정에 따른다는 단서
+  - 차수별 인정대상기간·인정일수(1차 8일, 마지막 회차는 소정급여일수 소진)·예상 입금일(인정일 다음 영업일, 통상 1~3영업일)·예상 지급액
+  - 차수별 재취업활동 횟수: 1차 수급자격 안내 교육, 2~4차 4주 1회 이상, 5차 이후 4주 2회 이상(1회 이상 구직활동) + 반복·장기·만 60세 이상·장애인 예외 단서
+  - 고용24(work24.go.kr) 실업인정·지급내역 확인 경로 안내
+
 ## 검증
 
 ```bash
 node tests/severance-run.js        # 퇴직금 계산 엔진 8케이스 (1년 미만·딱 1년·3년+상여/연차수당·
                                    # 통상임금 대체·2월 포함 92일·월급/일급 혼합·15시간 미만·윤년 366일)
 node tests/run.js                  # 주휴수당 계산 엔진 7개 케이스
+node tests/unemployment-run.js     # 실업급여 일액·소정급여일수·수급 일정(차수·주말 조정·입금일·잔여일)·화면 렌더링
+node tests/calc-seo-static.js      # calc 4페이지 title/meta/FAQ JSON-LD 일치·폼 가드·상호 링크·sitemap 정적 검사
 python3 tests/severance_reference.py   # 같은 8케이스를 Python(Decimal) 독립 구현으로 교차 검증
 ```
 
@@ -82,6 +98,7 @@ python3 tests/severance_reference.py   # 같은 8케이스를 Python(Decimal) �
 index.html                    계산기 목록(허브)
 severance-pay/                퇴직금 계산기 (2호기)
 weekly-holiday-pay/           주휴수당 계산기 (1호기)
+unemployment-benefit/         실업급여 계산기 (3호기, 수급 일정 포함)
 assets/style.css              공통 스타일
 assets/app.js                 주휴수당 계산·화면 로직
 assets/severance-engine.js    퇴직금 계산 엔진 (브라우저·Node 공용)
@@ -91,6 +108,8 @@ assets/og-weekly-holiday-pay.png
 tests/engine.js, run.js       주휴수당 엔진 및 테스트
 tests/severance-run.js        퇴직금 엔진 테스트
 tests/severance_reference.py  퇴직금 Python 교차 검증
+tests/unemployment-run.js     실업급여 계산·수급 일정 로직·화면 검증
+tests/calc-seo-static.js      calc SEO·가드·링크 정적 검사
 tests/make_og*.py             공유 이미지 생성 스크립트
 robots.txt, sitemap.xml
 ```

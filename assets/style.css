@@ -452,8 +452,9 @@ details .answer p:last-child { margin-bottom: 0; }
   font-size: 20px;
 }
 .tool .t-body { flex: 1; min-width: 0; }
-.tool .t-name { font-size: 15.5px; font-weight: 800; color: var(--ink); }
-.tool .t-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.tool .t-name { display: block; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+.tool .t-desc { display: block; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.tool .t-elig { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--brand-ink); line-height: 1.5; }
 .tool .arrow { color: #c0c8d8; font-size: 18px; flex: none; }
 
 /* ── 2호기(퇴직금) 추가 ─────────────────── */
