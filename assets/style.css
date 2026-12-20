@@ -534,3 +534,25 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: p
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ── 수동 애드센스 슬롯 ─────────────────── */
+.ad-slot-wrap {
+  margin: 32px 0;
+  padding: 0;
+  min-height: 100px;
+  text-align: center;
+}
+.ad-slot-wrap .ad-slot-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: center;
+}
+.ad-slot-wrap ins.adsbygoogle {
+  display: block !important;
+  min-height: 90px;
+}
