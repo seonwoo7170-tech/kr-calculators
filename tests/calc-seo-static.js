@@ -104,6 +104,12 @@ check("실업급여: 저장·전송 API 0건", !/localStorage|sessionStorage|doc
 check("실업급여: 일정 입력(퇴사일·신청일) 존재", unemp.includes('id="retireDate"') && unemp.includes('id="applyDate"') && /<input type="date" id="retireDate"/.test(unemp));
 check("실업급여: 일정 출력 요소·문구 존재", unemp.includes('id="scheduleTableWrap"') && unemp.includes("실업인정일") && unemp.includes("예상 입금일") && unemp.includes("재취업활동") && unemp.includes("대기기간"));
 check("실업급여: 고용센터 지정 단서·예외 안내", unemp.includes("담당자가 지정") && unemp.includes("반복수급자") && unemp.includes("장기수급자") && unemp.includes("만 60세 이상") && unemp.includes("1~3영업일"));
+check("실업급여: '우리 서버로 전송되지 않습니다(방문 통계 GA4 수집)' 통일 + '외부로 전송' 없음", unemp.includes("우리 서버로 전송되지 않습니다(방문 통계 GA4 수집)") && !unemp.includes("외부로 전송"));
+check("실업급여: og:description에도 '우리 서버' 문구 포함", (() => { const m = unemp.match(/<meta property="og:description" content="([^"]*)"/); return !!m && m[1].includes("우리 서버로 전송되지 않습니다(방문 통계 GA4 수집)"); })());
+check("실업급여: 12개월 만료 절단 필드·문구", unemp.includes("수급기간 만료일") && unemp.includes("실제 수급 가능 일수") && unemp.includes("만료로 미지급(소멸)되는 잔여 일수") && unemp.includes('id="schedExpiry"') && unemp.includes('id="schedPayable"') && unemp.includes('id="schedExpired"') && unemp.includes("이직일 기준 12개월") && unemp.includes("function addMonthsUtc") && unemp.includes("benefitPeriodMonths: 12"));
+check("실업급여: 공휴일 미반영 안내 문구(일정 표 인접)", unemp.includes("공휴일은 자동 반영되지 않아, 실제 실업인정일·입금일은 고용센터 지정 및 은행 영업일 사정에 따라 더 밀릴 수 있습니다.") && unemp.includes('id="scheduleHolidayGuidance"'));
+check("실업급여: 최신 1350 재취업활동 기준(2~3차·4~7차·8차~) + 일반 수급자·신청일+14일 가정", unemp.includes("2~3차 4주 1회 이상") && unemp.includes("4~7차 4주 2회 이상") && unemp.includes("8차 이후") && unemp.includes("1주 1회 이상 구직활동만 인정") && unemp.includes("일반 수급자 기준 · 신청일+14일 가정"));
+check("실업급여: 1차 '통상 8일분(주말 조정 시 9~10일분 변동 가능)' 문구 + '영업일 기준 8일분' 제거", unemp.includes("통상 8일분") && unemp.includes("9~10일분 변동 가능") && !unemp.includes("영업일 기준 8일분"));
 check("실업급여: 고용24 확인 안내 링크", unemp.includes("https://www.work24.go.kr") && unemp.includes("고용24"));
 check("실업급여: 법령 출처에 §44·§49·예규 제249호", unemp.includes("제44조") && unemp.includes("제49조") && unemp.includes("예규 제249호") && unemp.includes("제12조"));
 check("실업급여: 하단 상호 링크(퇴직금·주휴)", unemp.includes('href="../severance-pay/"') && unemp.includes('href="../weekly-holiday-pay/"'));
