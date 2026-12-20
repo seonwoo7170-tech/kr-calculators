@@ -3,3 +3,4 @@ Allow: /
 Disallow: /tests/
 
 Sitemap: https://calc.5minutes-info.com/sitemap.xml
+#DaumWebMasterTool:c2de201c4810ca4a9464bae81147918f116501d2cccbc60d89f489567c7ffbd8:ubzIveTGtsxhBV8rQHuYmA==
